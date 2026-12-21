@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kalkulator Error kWh Meter</title>
+<meta name="claude:search" content="Kalkulator error kWh meter untuk 1 fasa dan 3 fasa, meter langsung maupun via trafo arus (CT) dan VT. Isi putaran atau impuls, waktu, konstanta meter, tegangan, arus, dan cos phi, lalu lihat persen error dan status kelas akurasi. Tampilan minimalis ala iOS, ada tab untuk menghitung error CT. Mirip tool uji tera atau pengujian meter PLN. Hasil bisa disimpan ke riwayat dan dibagikan sebagai laporan teks lewat WhatsApp.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<style>
+:root{--bg:#f2f2f7;--card:#fff;--tx:#1c1c1e;--tx2:#6e6e73;--line:#e5e5ea;--fill:#e9e9ee;--acc:#007aff;--ok:#34c759;--bad:#ff3b30;--warn:#ff9500;--sh:0 1px 2px rgba(0,0,0,.04);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1c1c1e;--tx:#f5f5f7;--tx2:#98989f;--line:#2c2c2e;--fill:#2c2c2e;--acc:#0a84ff;--ok:#30d158;--bad:#ff453a;--warn:#ff9f0a;--sh:none}}
+:root[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--tx:#f5f5f7;--tx2:#98989f;--line:#2c2c2e;--fill:#2c2c2e;--acc:#0a84ff;--ok:#30d158;--bad:#ff453a;--warn:#ff9f0a;--sh:none}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Inter,Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 140px}
+h1{font-size:30px;line-height:1.15;letter-spacing:-.02em;margin:8px 4px 2px;font-weight:700}
+.sub{margin:0 4px 18px;color:var(--tx2);font-size:15px}
+.seg{display:flex;background:var(--fill);border-radius:9px;padding:2px;gap:2px}
+.seg button{flex:1;border:0;background:transparent;color:var(--tx);font:inherit;font-size:14px;font-weight:500;padding:7px 8px;border-radius:7px;cursor:pointer;transition:background .15s,box-shadow .15s}
+.seg button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.15);font-weight:600}
+:root[data-theme="dark"] .seg button.on{background:#636366}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg button.on{background:#636366}}
+.tabs{margin-bottom:18px}
+.h{font-size:13px;text-transform:uppercase;letter-spacing:.03em;color:var(--tx2);margin:22px 16px 7px}
+.card{background:var(--card);border-radius:12px;box-shadow:var(--sh);overflow:hidden}
+.pad{padding:12px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 16px;border-bottom:1px solid var(--line);min-height:48px}
+.row:last-child{border-bottom:0}
+.l{font-size:16px}.l small{display:block;color:var(--tx2);font-size:12.5px;margin-top:1px}
+.r{display:flex;align-items:center;gap:6px;justify-content:flex-end}
+.r em{font-style:normal;color:var(--tx2);font-size:14px;min-width:0}
+input[type=text],select{font:inherit;font-size:17px;color:var(--acc);background:transparent;border:0;outline:0;text-align:right;width:120px;padding:2px 0;border-radius:6px}
+input::placeholder{color:#c7c7cc}
+select{width:auto;max-width:190px;appearance:none;-webkit-appearance:none;padding-right:2px;direction:rtl}
+input:focus{background:var(--fill)}
+.ph{padding:12px 16px 14px;border-bottom:1px solid var(--line)}
+.ph:last-child{border-bottom:0}
+.pt{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;margin-bottom:8px}
+.dot{width:10px;height:10px;border-radius:50%}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.f{background:var(--fill);border-radius:9px;padding:6px 10px 7px}
+.f label{display:block;font-size:11.5px;color:var(--tx2);margin-bottom:1px}
+.f input{width:100%;text-align:left;font-size:17px;padding:1px 0;color:var(--tx)}
+.f input:focus{background:transparent}
+.btn{border:0;background:var(--fill);color:var(--acc);font:inherit;font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;cursor:pointer}
+.sw{display:flex;align-items:center;gap:8px}
+.tog{position:relative;width:51px;height:31px;flex:none}
+.tog input{opacity:0;position:absolute;inset:0;margin:0;cursor:pointer;z-index:1}
+.tog span{position:absolute;inset:0;background:#78788033;border-radius:99px;transition:.2s}
+.tog span:after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;background:#fff;border-radius:50%;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:.2s}
+.tog input:checked+span{background:var(--ok)}
+.tog input:checked+span:after{transform:translateX(20px)}
+.hide{display:none!important}
+.res{text-align:center;padding:22px 16px 18px}
+.res .k{color:var(--tx2);font-size:14px}
+.big{font-size:58px;font-weight:700;letter-spacing:-.03em;line-height:1.1;margin:4px 0}
+.pill{display:inline-block;padding:5px 14px;border-radius:99px;font-size:14px;font-weight:600;background:var(--fill);color:var(--tx2)}
+.pill.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.pill.bad{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.note{color:var(--tx2);font-size:14px;margin:12px 8px 0}
+.bar{position:relative;height:8px;border-radius:9px;background:var(--fill);margin:20px 8px 4px}
+.zone{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--ok) 45%,transparent);border-radius:9px}
+.mk{position:absolute;top:-4px;width:6px;height:16px;border-radius:4px;background:var(--tx);transform:translateX(-50%);transition:left .25s}
+.bl{display:flex;justify-content:space-between;color:var(--tx2);font-size:12px;margin:0 8px}
+.stats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.stats div{padding:12px 16px;text-align:left}
+.stats div+div{border-left:1px solid var(--line)}
+.stats b{display:block;font-size:19px;font-weight:600}
+.stats span{font-size:12.5px;color:var(--tx2)}
+details{margin-top:14px}
+summary{cursor:pointer;color:var(--acc);font-size:15px;padding:4px 8px}
+.steps{font-size:13.5px;color:var(--tx2);line-height:1.7;padding:6px 10px;word-break:break-word;font-variant-numeric:tabular-nums}
+.steps b{color:var(--tx)}
+.ct-r{display:flex;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);font-size:15px}
+.ct-r:last-child{border:0}
+.bottom{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line);z-index:5}
+.bi{max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.bi .v{font-size:24px;font-weight:700;letter-spacing:-.02em}
+.foot{color:var(--tx2);font-size:12.5px;text-align:center;margin:26px 12px 0}
+.rep{width:100%;min-height:210px;resize:vertical;border:0;outline:0;background:var(--fill);color:var(--tx);border-radius:10px;padding:12px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.pbtn{border:0;background:var(--acc);color:#fff;font:inherit;font-size:15px;font-weight:600;padding:12px 8px;border-radius:12px;cursor:pointer}
+.pbtn.sec{background:var(--fill);color:var(--acc)}
+.pbtn:disabled{opacity:.4;cursor:default}
+.pbtn.del{color:var(--bad)}
+.hi{background:var(--card);border-radius:12px;box-shadow:var(--sh);margin:0 0 10px;padding:0}
+.hi summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;color:var(--tx)}
+.hi summary::-webkit-details-marker{display:none}
+.hm b{display:block;font-size:16px}.hm small{color:var(--tx2);font-size:12.5px}
+.he{font-size:20px;font-weight:700}.he.ok{color:var(--ok)}.he.bad{color:var(--bad)}
+.hi pre{margin:0 12px;padding:12px;background:var(--fill);border-radius:10px;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word;color:var(--tx)}
+.hi .acts{padding:0 12px 12px}
+.empty{text-align:center;color:var(--tx2);padding:48px 16px}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:rgba(40,40,42,.92);color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:9;max-width:90%;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Error kWh Meter</h1>
+<p class="sub">Hitung akurasi kWh meter 1 fasa dan 3 fasa, langsung atau via CT.</p>
+
+<div class="seg tabs" data-seg="view"><button class="on" data-v="meter">Error Meter</button><button data-v="ct">Error CT</button><button data-v="hist">Riwayat</button></div>
+
+<!-- ===== VIEW METER ===== -->
+<section id="v-meter">
+<div class="h">Jenis Meter</div>
+<div class="card pad" style="display:grid;gap:10px">
+ <div class="seg" data-seg="mode"><button data-v="1">1 Fasa</button><button class="on" data-v="3">3 Fasa</button></div>
+ <div class="seg" data-seg="conn"><button class="on" data-v="ct">Via CT</button><button data-v="direct">Langsung</button></div>
+</div>
+
+<div class="h">Identitas Pengujian (opsional)</div>
+<div class="card">
+ <label class="row"><span class="l">Pelanggan<small>IDPEL atau nama</small></span><span class="r"><input type="text" data-k="idp" placeholder="Opsional" autocomplete="off" style="width:170px"></span></label>
+ <label class="row"><span class="l">No. seri meter</span><span class="r"><input type="text" data-k="sn" placeholder="Opsional" autocomplete="off" style="width:170px"></span></label>
+ <label class="row"><span class="l">Penguji</span><span class="r"><input type="text" data-k="pj" placeholder="Opsional" autocomplete="off" style="width:170px"></span></label>
+</div>
+
+<div class="h">Data dari kWh Meter</div>
+<div class="card">
+ <label class="row"><span class="l">Jumlah putaran / impuls<small>Yang dihitung selama pengujian (n)</small></span><span class="r"><input type="text" data-k="n" inputmode="decimal" placeholder="15" autocomplete="off"></span></label>
+ <div class="row"><label class="l" for="tt">Waktu tempuh<small>Dalam detik (t), atau pakai stopwatch</small></label><span class="r"><button class="btn" id="swb" type="button">Mulai</button><input id="tt" type="text" data-k="t" inputmode="decimal" placeholder="63" autocomplete="off" style="width:70px"><em>detik</em></span></div>
+ <div class="row"><label class="l" for="cc">Konstanta meter<small>Tertera di name plate meter (c)</small></label><span class="r"><input id="cc" type="text" data-k="c" inputmode="decimal" placeholder="10000" autocomplete="off" style="width:80px"><select data-k="unit" aria-label="Satuan konstanta"><option value="imp">imp/kWh</option><option value="rev">putaran/kWh</option><option value="wh">Wh/putaran</option></select></span></div>
+ <label class="row"><span class="l">Kelas akurasi meter<small>Batas error yang diperbolehkan</small></span><span class="r"><select data-k="cls"><option value="0.2">0,2 (±0,2%)</option><option value="0.5">0,5 (±0,5%)</option><option value="1" selected>1,0 (±1%)</option><option value="2">2,0 (±2%)</option></select></span></label>
+</div>
+
+<div data-show="ct">
+<div class="h">Trafo Arus (CT) dan Tegangan (VT)</div>
+<div class="card">
+ <div class="row"><span class="l">Rasio CT<small>Contoh 150/5</small></span><span class="r"><input type="text" data-k="ctp" inputmode="decimal" placeholder="150" autocomplete="off" style="width:70px"><em>/</em><input type="text" data-k="cts" inputmode="decimal" placeholder="5" autocomplete="off" style="width:44px"></span></div>
+ <div class="row"><span class="l">Pakai VT<small>Untuk pengukuran tegangan menengah</small></span><span class="tog"><input type="checkbox" id="vtOn" aria-label="Pakai VT"><span></span></span></div>
+ <div class="row hide" id="vtRow"><span class="l">Rasio VT<small>Contoh 20000/100</small></span><span class="r"><input type="text" data-k="vtp" inputmode="decimal" placeholder="20000" autocomplete="off" style="width:80px"><em>/</em><input type="text" data-k="vts" inputmode="decimal" placeholder="100" autocomplete="off" style="width:56px"></span></div>
+ <div class="row"><span class="l">Faktor kali</span><span class="r"><b id="fm">-</b></span></div>
+</div>
+</div>
+
+<div class="h">Hasil Ukur dengan Alat Standar</div>
+<div class="card">
+ <div class="row" data-show="ct"><span class="l">Arus &amp; tegangan diukur di<small>Pilih sesuai posisi clamp / probe</small></span><span class="r"><select data-k="side"><option value="sec">Sisi meter (sekunder)</option><option value="pri">Sisi primer</option></select></span></div>
+ <div id="ph-meter"></div>
+</div>
+
+<div class="h">Hasil</div>
+<div class="card">
+ <div class="res">
+  <div class="k">Error kWh meter</div>
+  <div class="big" id="err">-</div>
+  <span class="pill" id="verdict">Lengkapi data di atas</span>
+  <div class="bar"><div class="zone" id="zone"></div><div class="mk" id="mk" style="left:50%"></div></div>
+  <div class="bl"><span id="bl1">-</span><span>0</span><span id="bl2">+</span></div>
+  <p class="note" id="interp"></p>
+ </div>
+ <div class="stats"><div><b id="p1">-</b><span>P1 · daya terbaca meter</span></div><div><b id="p2">-</b><span>P2 · daya aktual alat ukur</span></div></div>
+</div>
+<details><summary>Lihat cara hitung</summary><div class="steps" id="steps"></div></details>
+<div class="h">Laporan</div>
+<div class="card pad"><textarea class="rep js-rep" readonly aria-label="Laporan"></textarea><div class="acts"><button class="pbtn js-b" data-act="wa" type="button">WhatsApp</button><button class="pbtn sec js-b" data-act="share" type="button">Bagikan…</button><button class="pbtn sec js-b" data-act="copy" type="button">Salin</button><button class="pbtn sec js-b" data-act="save" type="button">Simpan ke Riwayat</button></div></div>
+<div style="text-align:center;margin-top:16px"><button class="btn" id="ex" type="button">Isi contoh</button> <button class="btn" id="rs" type="button" style="color:var(--bad)">Reset</button></div>
+</section>
+
+<!-- ===== VIEW CT ===== -->
+<section id="v-ct" class="hide">
+<div class="h">Identitas Pengujian (opsional)</div>
+<div class="card">
+ <label class="row"><span class="l">Pelanggan<small>IDPEL atau nama</small></span><span class="r"><input type="text" data-k="idp" placeholder="Opsional" autocomplete="off" style="width:170px"></span></label>
+ <label class="row"><span class="l">Penguji</span><span class="r"><input type="text" data-k="pj" placeholder="Opsional" autocomplete="off" style="width:170px"></span></label>
+</div>
+<div class="h">Jenis Sistem</div>
+<div class="card pad"><div class="seg" data-seg="mode"><button data-v="1">1 Fasa</button><button class="on" data-v="3">3 Fasa</button></div></div>
+<div class="h">Rasio CT</div>
+<div class="card">
+ <div class="row"><span class="l">Rasio CT terpasang<small>Sama dengan di tab Error Meter</small></span><span class="r"><input type="text" data-k="ctp" inputmode="decimal" placeholder="150" autocomplete="off" style="width:70px"><em>/</em><input type="text" data-k="cts" inputmode="decimal" placeholder="5" autocomplete="off" style="width:44px"></span></div>
+ <div class="row"><span class="l">Faktor kali</span><span class="r"><b id="fm2">-</b></span></div>
+</div>
+<div class="h">Arus Hasil Pengukuran</div>
+<div class="card" id="ph-ct"></div>
+<div class="h">Hasil</div>
+<div class="card">
+ <div id="ctRows"></div>
+ <div class="res"><div class="k">Error CT rata-rata</div><div class="big" id="ctAvg">-</div><span class="pill" id="ctV">Lengkapi data di atas</span>
+ <p class="note">Error = (primer terukur − primer aktual) ÷ primer aktual × 100. Primer terukur = arus sekunder × faktor kali.</p></div>
+</div>
+<div class="h">Laporan</div>
+<div class="card pad"><textarea class="rep js-rep" readonly aria-label="Laporan CT"></textarea><div class="acts"><button class="pbtn js-b" data-act="wa" type="button">WhatsApp</button><button class="pbtn sec js-b" data-act="share" type="button">Bagikan…</button><button class="pbtn sec js-b" data-act="copy" type="button">Salin</button><button class="pbtn sec js-b" data-act="save" type="button">Simpan ke Riwayat</button></div></div>
+<div style="text-align:center;margin-top:16px"><button class="btn" id="rs2" type="button" style="color:var(--bad)">Reset</button></div>
+</section>
+
+<section id="v-hist" class="hide">
+<div class="h">Laporan Tersimpan</div>
+<div id="hist"></div>
+<div style="text-align:center;margin-top:8px"><button class="btn" id="hclr" data-act="hclr" type="button" style="color:var(--bad)">Hapus semua riwayat</button></div>
+</section>
+
+<p class="foot">Rumus: P1 = (3600 × n) ÷ (t × c) × F. P2 = Σ V × I × cos φ. Error = (P1 − P2) ÷ P2 × 100%. Hasil bersifat estimasi untuk pengecekan lapangan.</p>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<div class="bottom"><div class="bi"><span id="bk" style="color:var(--tx2);font-size:14px">Error kWh meter</span><span class="v" id="bv">-</span></div></div>
+
+<script>
+(function(){
+var S={view:'meter',mode:'3',conn:'ct',side:'sec',unit:'imp',cls:'1',vt:false,cts:'5',vtp:'20000',vts:'100'};
+var PH=[['R','#f5c400'],['S','#8e8e93'],['T','#ff3b30']];
+var R=null,H=[],UN={imp:'imp/kWh',rev:'putaran/kWh',wh:'Wh/putaran'},tmr=null,clrArm=false;
+try{H=JSON.parse(localStorage.getItem('kwh-hist')||'[]')}catch(x){H=[]}
+function persist(){try{localStorage.setItem('kwh-hist',JSON.stringify(H));return true}catch(x){return false}}
+function p2(x){return x<10?'0'+x:''+x}
+function stamp(){var d=new Date();return p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+d.getFullYear()+' '+p2(d.getHours())+':'+p2(d.getMinutes())}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function sg(x){return (x>0?'+':'')+fmt(x,2)+'%'}
+function lbl(i){return S.mode==='3'?'Fasa '+PH[i][0]:'Fasa'}
+function idl(){var o=[];if(S.idp&&S.idp.trim())o.push('Pelanggan : '+S.idp.trim());if(S.sn&&S.sn.trim())o.push('No. Meter : '+S.sn.trim());if(S.pj&&S.pj.trim())o.push('Penguji   : '+S.pj.trim());return o}
+function build(r){
+ var L=['*LAPORAN PENGUJIAN '+(r.type==='meter'?'kWh METER':'CT')+'*','Tanggal   : '+stamp()].concat(idl()),i;
+ if(r.type==='meter'){
+  L.push('','*Data Pengujian*','Sistem: '+(S.mode==='3'?'3 Fasa':'1 Fasa')+', '+(S.conn==='ct'?'via CT '+S.ctp+'/'+S.cts+(S.vt?' + VT '+S.vtp+'/'+S.vts:'')+' (faktor kali '+fmt(r.Fm,4)+')':'langsung'),'Konstanta: '+S.c+' '+UN[S.unit],'Hitungan: '+S.n+' putaran/impuls dalam '+S.t+' detik','Kelas meter: '+fmt(r.cls,1)+' (±'+fmt(r.cls,1)+'%)','','*Hasil Ukur Alat Standar*'+(S.conn==='ct'?' (sisi '+(S.side==='sec'?'sekunder':'primer')+')':''));
+  for(i=0;i<r.cnt;i++)L.push(lbl(i)+': '+S['v'+i]+' V | '+S['i'+i]+' A | cos φ '+S['k'+i]);
+  L.push('','*Hasil Perhitungan*','P1 (terbaca meter): '+fmt(r.P1,4)+' kW','P2 (alat ukur): '+fmt(r.P2,4)+' kW','*Error: '+sg(r.e)+'*','Status: '+(r.good?'✅ DALAM BATAS':'⚠️ DI LUAR BATAS')+' kelas '+fmt(r.cls,1),Math.abs(r.e)<0.005?'Meter sangat akurat.':r.e>0?'Meter berputar lebih cepat (kWh tercatat lebih besar).':'Meter berputar lebih lambat (kWh tercatat lebih kecil).');
+ }else{
+  L.push('','*Data Pengujian*','Rasio CT: '+S.ctp+'/'+S.cts+' (faktor kali '+fmt(r.f,4)+')','','*Hasil per Fasa*');
+  r.det.forEach(function(d){L.push((d.n==='-'?'Fasa':'Fasa '+d.n)+': primer aktual '+fmt(d.pa,3)+' A | sekunder '+fmt(d.sa,3)+' A → terukur '+fmt(d.ter,3)+' A | error '+sg(d.e))});
+  L.push('','*Error CT rata-rata: '+sg(r.avg)+'*');
+ }
+ L.push('','_Kalkulator Error kWh Meter_');
+ return L.join('\n');
+}
+function upd(){
+ var t=R?build(R):'Lengkapi data pengujian untuk membuat laporan.';
+ $$('.js-rep').forEach(function(x){x.value=t});
+ $$('.js-b').forEach(function(b){b.disabled=!R});
+}
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tmr);tmr=setTimeout(function(){t.classList.remove('on')},2200)}
+function wa(txt){var a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(txt);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
+function share(txt){if(navigator.share){navigator.share({title:'Laporan pengujian',text:txt}).catch(function(e){if(!e||e.name!=='AbortError')wa(txt)})}else wa(txt)}
+function copy(txt){
+ var done=function(){toast('Laporan disalin')};
+ var fb=function(){var t=document.createElement('textarea');t.value=txt;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(x){toast('Gagal menyalin, salin manual dari kotak laporan')}t.remove()};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,fb);else fb();
+}
+function renderHist(){
+ var el=$('#hist');
+ if(!H.length){el.innerHTML='<div class="empty">Belum ada laporan tersimpan.<br>Selesaikan perhitungan, lalu tekan Simpan ke Riwayat.</div>';$('#hclr').classList.add('hide');return}
+ $('#hclr').classList.remove('hide');
+ el.innerHTML=H.map(function(h){return '<details class="hi"><summary><span class="hm"><b>'+esc(h.title)+'</b><small>'+esc(h.kind)+' · '+esc(h.ts)+'</small></span><span class="he '+h.st+'">'+esc(h.err)+'</span></summary><pre>'+esc(h.text)+'</pre><div class="acts"><button class="pbtn" data-act="hwa" data-id="'+h.id+'" type="button">WhatsApp</button><button class="pbtn sec" data-act="hshare" data-id="'+h.id+'" type="button">Bagikan…</button><button class="pbtn sec" data-act="hcopy" data-id="'+h.id+'" type="button">Salin</button><button class="pbtn sec del" data-act="hdel" data-id="'+h.id+'" type="button">Hapus</button></div></details>'}).join('');
+}
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+function num(k){var s=S[k];if(s===undefined||String(s).trim()==='')return NaN;return parseFloat(String(s).replace(',','.'))}
+function fmt(x,d){if(!isFinite(x))return '-';return x.toLocaleString('id-ID',{maximumFractionDigits:d==null?3:d,minimumFractionDigits:0})}
+function fld(lbl,k){return '<div class="f"><label>'+lbl+'</label><input type="text" data-k="'+k+'" inputmode="decimal" placeholder="0" autocomplete="off"></div>'}
+function pt(i){var n=S.mode==='3'?'Fasa '+PH[i][0]:'Fasa';return '<div class="pt"><span class="dot" style="background:'+PH[i][1]+'"></span>'+n+'</div>'}
+function renderPh(){
+ var n=S.mode==='3'?3:1,a='',b='';
+ for(var i=0;i<n;i++){
+  a+='<div class="ph">'+pt(i)+'<div class="g3">'+fld('Tegangan (V)','v'+i)+fld('Arus (A)','i'+i)+fld('Cos φ','k'+i)+'</div></div>';
+  b+='<div class="ph">'+pt(i)+'<div class="g3" style="grid-template-columns:1fr 1fr">'+fld('Primer aktual (A)','pa'+i)+fld('Sekunder aktual (A)','sa'+i)+'</div></div>';
+ }
+ $('#ph-meter').innerHTML=a;$('#ph-ct').innerHTML=b;fill();
+}
+function fill(){$$('[data-k]').forEach(function(el){var v=S[el.dataset.k];if(v!==undefined&&el!==document.activeElement)el.value=v})}
+function vis(){
+ $$('[data-show="ct"]').forEach(function(e){e.classList.toggle('hide',S.conn!=='ct')});
+ $('#vtRow').classList.toggle('hide',!(S.vt&&S.conn==='ct'));
+ $('#v-meter').classList.toggle('hide',S.view!=='meter');
+ $('#v-ct').classList.toggle('hide',S.view!=='ct');
+ $('#v-hist').classList.toggle('hide',S.view!=='hist');
+ $('.bottom').classList.toggle('hide',S.view==='hist');
+ $$('[data-seg]').forEach(function(g){$$('#'+(g.id||'x')).length;Array.prototype.forEach.call(g.children,function(b){b.classList.toggle('on',b.dataset.v===S[g.dataset.seg])})});
+}
+function factor(withVT){
+ if(S.conn!=='ct'&&withVT)return 1;
+ var f=num('ctp')/num('cts');
+ if(withVT&&S.vt)f*=num('vtp')/num('vts');
+ return f;
+}
+function setBottom(txt,cls){$('#bv').textContent=txt;$('#bv').style.color=cls==='ok'?'var(--ok)':cls==='bad'?'var(--bad)':'var(--tx)'}
+function calc(){
+ var Fm=S.conn==='ct'?factor(true):1;
+ var fct=num('ctp')/num('cts');
+ $('#fm').textContent=S.conn==='ct'&&isFinite(Fm)&&Fm>0?'× '+fmt(Fm,4):'-';
+ $('#fm2').textContent=isFinite(fct)&&fct>0?'× '+fmt(fct,4):'-';
+ if(S.view==='ct')calcCT(fct);else if(S.view==='meter')calcMeter(Fm);else renderHist();
+}
+function calcMeter(Fm){
+ var n=num('n'),t=num('t'),c=num('c'),cls=parseFloat(S.cls);
+ var cc=S.unit==='wh'?1000/c:c,cnt=S.mode==='3'?3:1;
+ var P1=3600*n/(t*cc)*Fm;
+ var P2=0,ok=true;
+ for(var i=0;i<cnt;i++){var v=num('v'+i),a=num('i'+i),k=num('k'+i);if(!isFinite(v)||!isFinite(a)||!isFinite(k))ok=false;else P2+=v*a*k}
+ var mul=(S.conn==='ct'&&S.side==='sec')?Fm:1;
+ P2=P2*mul/1000;
+ var okP1=isFinite(P1)&&t>0&&cc>0&&Fm>0;
+ $('#p1').textContent=okP1?fmt(P1,4)+' kW':'-';
+ $('#p2').textContent=ok&&P2>0?fmt(P2,4)+' kW':'-';
+ $('#bl1').textContent='−'+fmt(3*cls,1)+'%';$('#bl2').textContent='+'+fmt(3*cls,1)+'%';
+ var zw=100/6;$('#zone').style.left=(50-zw)+'%';$('#zone').style.width=(2*zw)+'%';
+ var pill=$('#verdict');
+ if(!(okP1&&ok&&P2>0)){
+  $('#err').textContent='-';pill.textContent='Lengkapi data di atas';pill.className='pill';$('#mk').style.left='50%';$('#interp').textContent='';
+  R=null;$('#steps').innerHTML='Isi semua kolom untuk melihat langkah perhitungan.';setBottom('-');upd();return;
+ }
+ var e=(P1-P2)/P2*100,good=Math.abs(e)<=cls;
+ $('#err').textContent=(e>0?'+':'')+fmt(e,2)+'%';
+ $('#err').style.color=good?'var(--ok)':'var(--bad)';
+ pill.textContent=good?'Dalam batas kelas '+fmt(cls,1):'Di luar batas kelas '+fmt(cls,1);pill.className='pill '+(good?'ok':'bad');
+ var pos=50+Math.max(-3,Math.min(3,e/cls))*zw;$('#mk').style.left=pos+'%';
+ $('#interp').textContent=Math.abs(e)<0.005?'Meter sangat akurat terhadap alat ukur.':e>0?'Meter berputar lebih cepat dari seharusnya, kWh tercatat lebih besar dari pemakaian sebenarnya.':'Meter berputar lebih lambat dari seharusnya, kWh tercatat lebih kecil dari pemakaian sebenarnya.';
+ setBottom((e>0?'+':'')+fmt(e,2)+'%',good?'ok':'bad');
+ R={type:'meter',e:e,good:good,P1:P1,P2:P2,Fm:Fm,cls:cls,cnt:cnt};upd();
+ $('#steps').innerHTML=
+  '<b>P1</b> = (3600 × n) ÷ (t × c) × F<br>= (3600 × '+fmt(n,4)+') ÷ ('+fmt(t,4)+' × '+fmt(cc,4)+') × '+fmt(Fm,4)+' = <b>'+fmt(P1,4)+' kW</b><br>'+
+  '<b>P2</b> = Σ(V × I × cos φ)'+(mul!==1?' × '+fmt(mul,4):'')+' ÷ 1000 = <b>'+fmt(P2,4)+' kW</b><br>'+
+  '<b>Error</b> = (P1 − P2) ÷ P2 × 100 = ('+fmt(P1,4)+' − '+fmt(P2,4)+') ÷ '+fmt(P2,4)+' × 100 = <b>'+fmt(e,3)+'%</b>';
+}
+function calcCT(f){
+ var cnt=S.mode==='3'?3:1,rows='',sum=0,m=0,det=[];
+ for(var i=0;i<cnt;i++){
+  var pa=num('pa'+i),sa=num('sa'+i),ter=sa*f,e=(ter-pa)/pa*100,okk=isFinite(e)&&pa>0&&f>0;
+  rows+='<div class="ct-r"><span><span class="dot" style="background:'+PH[i][1]+';display:inline-block;margin-right:8px"></span>'+(cnt===3?'Fasa '+PH[i][0]:'Fasa')+'</span><span>'+(okk?'terukur '+fmt(ter,3)+' A · <b>'+(e>0?'+':'')+fmt(e,2)+'%</b>':'-')+'</span></div>';
+  if(okk){sum+=e;m++;det.push({n:(cnt===3?PH[i][0]:'-'),pa:pa,sa:sa,ter:ter,e:e})}
+ }
+ $('#ctRows').innerHTML=rows;
+ if(m===0){$('#ctAvg').textContent='-';$('#ctV').textContent='Lengkapi data di atas';$('#ctV').className='pill';$('#ctAvg').style.color='';R=null;setBottom('-');upd();return}
+ var avg=sum/m;$('#ctAvg').textContent=(avg>0?'+':'')+fmt(avg,2)+'%';$('#ctAvg').style.color='';
+ $('#ctV').textContent=m+' dari '+cnt+' fasa dihitung';$('#ctV').className='pill';
+ $('#bk').textContent='Error CT rata-rata';setBottom((avg>0?'+':'')+fmt(avg,2)+'%');
+ R={type:'ct',avg:avg,det:det,f:f};upd();
+}
+/* events */
+document.addEventListener('input',function(e){
+ var k=e.target.dataset&&e.target.dataset.k;if(!k)return;
+ S[k]=e.target.value;
+ $$('[data-k="'+k+'"]').forEach(function(el){if(el!==e.target)el.value=S[k]});
+ calc();
+});
+document.addEventListener('click',function(e){
+ var b=e.target.closest('[data-seg] button');if(!b)return;
+ var key=b.parentNode.dataset.seg;S[key]=b.dataset.v;
+ if(key==='mode')renderPh();
+ $('#bk').textContent=S.view==='ct'?'Error CT rata-rata':'Error kWh meter';
+ vis();calc();
+});
+$('#vtOn').addEventListener('change',function(e){S.vt=e.target.checked;vis();calc()});
+/* stopwatch */
+var swT=null,swS=0;
+$('#swb').addEventListener('click',function(){
+ var b=this;
+ if(swT===null){swS=performance.now();b.textContent='0,0 s · Stop';swT=setInterval(function(){b.textContent=fmt((performance.now()-swS)/1000,1)+' s · Stop'},100)}
+ else{clearInterval(swT);swT=null;var v=Math.round((performance.now()-swS)/10)/100;S.t=String(v).replace('.',',');b.textContent='Ulangi';fill();$('#tt').value=S.t;calc()}
+});
+/* example + reset */
+$('#ex').addEventListener('click',function(){
+ Object.assign(S,{n:'15',t:'63',c:'10000',unit:'imp',ctp:'150',cts:'5',conn:'ct',side:'sec',mode:'3',cls:'1',
+  v0:'230',v1:'230',v2:'230',i0:'0,12',i1:'0,08',i2:'0,29',k0:'0,76',k1:'0,76',k2:'0,76',
+  pa0:'3,5',pa1:'2,4',pa2:'8,8',sa0:'0,12',sa1:'0,08',sa2:'0,29'});
+ renderPh();$$('select[data-k]').forEach(function(s){s.value=S[s.dataset.k]});vis();calc();
+});
+function reset(){
+ ['n','t','c','ctp'].concat(['v','i','k','pa','sa'].reduce(function(a,p){return a.concat([0,1,2].map(function(i){return p+i}))},[])).forEach(function(k){delete S[k]});
+ S.cts='5';$('#swb').textContent='Mulai';renderPh();$$('input[data-k]').forEach(function(el){el.value=S[el.dataset.k]||''});vis();calc();
+}
+$('#rs').addEventListener('click',reset);$('#rs2').addEventListener('click',reset);
+renderPh();$$('select[data-k]').forEach(function(s){s.value=S[s.dataset.k]});vis();calc();
+document.addEventListener('click',function(e){
+ var b=e.target.closest('[data-act]');if(!b||b.disabled)return;
+ var a=b.dataset.act,id=b.dataset.id,h=id?H.filter(function(x){return String(x.id)===id})[0]:null,txt=h?h.text:(R?build(R):'');
+ if(a!=='hclr'&&clrArm){clrArm=false;$('#hclr').textContent='Hapus semua riwayat'}
+ if(a==='wa'||a==='hwa'){if(txt){copy(txt);wa(txt)}}
+ else if(a==='share'||a==='hshare'){if(txt)share(txt)}
+ else if(a==='copy'||a==='hcopy'){if(txt)copy(txt)}
+ else if(a==='save'){
+  if(!R)return;var r=R;
+  H.unshift({id:Date.now(),ts:stamp(),kind:r.type==='meter'?'Error meter':'Error CT',title:(S.idp&&S.idp.trim())||'Tanpa nama',err:r.type==='meter'?sg(r.e):sg(r.avg),st:r.type==='meter'?(r.good?'ok':'bad'):'',text:build(r)});
+  H=H.slice(0,100);toast(persist()?'Tersimpan di Riwayat':'Tersimpan sementara, browser ini tidak mengizinkan penyimpanan permanen');
+ }
+ else if(a==='hdel'){H=H.filter(function(x){return String(x.id)!==id});persist();renderHist()}
+ else if(a==='hclr'){
+  if(!clrArm){clrArm=true;b.textContent='Tekan lagi untuk menghapus semua';setTimeout(function(){clrArm=false;b.textContent='Hapus semua riwayat'},3000)}
+  else{H=[];persist();clrArm=false;b.textContent='Hapus semua riwayat';renderHist()}
+ }
+});
+})();
+</script>
+</body>
+</html>
