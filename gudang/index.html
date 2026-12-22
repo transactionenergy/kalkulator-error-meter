@@ -121,6 +121,11 @@ input,select,textarea{font-size:16px;padding:8px 10px}
 .wab{font-size:14px;min-height:220px}
 .lc{padding:24px}.lh h2{font-size:21px}
 }
+.sv{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--pl)}.sv b{color:var(--pr)}
+.sub{display:inline-flex;gap:4px;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:4px;margin-bottom:14px}
+.sub button{border:0;background:none;color:var(--mu);padding:8px 14px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}.sub button.on{background:var(--g);color:#fff}
+.cnt2{background:var(--pr);color:#fff;border-radius:99px;font-size:11px;padding:0 7px;margin-left:4px}.sub .on .cnt2{background:#fff;color:var(--pr)}
+.btn:disabled{opacity:.55;cursor:default;transform:none;box-shadow:none}
 </style>
 </head>
 <body>
@@ -173,17 +178,27 @@ input,select,textarea{font-size:16px;padding:8px 10px}
   </section>
 
   <section id="v-plan" hidden>
+   <div class="sub" id="psub"><button class="on" data-pv="new">Rencana Baru</button><button data-pv="hist">Riwayat Rencana <span class="cnt2" id="rcnt"></span></button></div>
+   <div id="plan-new">
    <div class="card">
     <div class="ch"><h2><span class="hi"><svg class="i"><use href="#i-truck"/></svg></span>Rencana Pengambilan</h2><span class="hint">Tujuan: Gudang UP3 Banten Utara</span></div>
-    <p class="hint" style="margin:-4px 0 12px">Material yang habis atau di bawah batas minimum. Usulan awal = sampai 2× batas minimum. <b id="pnote"></b></p>
-    <div class="tools"><button class="pill on" id="pf">Hanya Fast Moving</button></div>
-    <div class="tw"><table><thead><tr><th></th><th>Nomor</th><th>Material</th><th class="n">Stok</th><th class="n">Min.</th><th class="n">Usulan ambil</th><th>Sat.</th><th>Status</th></tr></thead><tbody id="pb"></tbody></table></div>
+    <p class="hint" style="margin:-4px 0 12px">Semua material bisa dipilih untuk diambil dari Gudang UP3 Banten Utara. Gunakan filter untuk mengerucutkan daftar. Usulan awal = sampai 2× batas minimum. <b id="pnote"></b> Perubahan baru masuk database setelah tombol <b>Simpan Rencana</b> diklik.</p>
+    <div class="tools"><input id="pq" placeholder="Cari nomor atau nama material…"></div>
+    <div class="tools" id="pst"></div>
+    <div class="tools" id="pcr"></div>
+    <div class="hint" id="pshow" style="margin:0 0 8px"></div>
+    <div class="tw"><table><thead><tr><th><input type="checkbox" id="pall" title="Pilih semua yang tampil"></th><th>Nomor</th><th>Material</th><th>Kriteria</th><th class="n">Stok</th><th class="n">Min.</th><th class="n">Usulan ambil</th><th>Sat.</th><th>Status</th></tr></thead><tbody id="pb"></tbody></table></div>
+    <div class="sv"><div><b id="pcount2"></b><div class="hint" id="pdirty"></div></div><button class="btn" id="psv">Simpan Rencana</button></div>
    </div>
    <div class="card">
     <div class="ch"><h2><span class="hi"><svg class="i"><use href="#i-send"/></svg></span>Pesan WhatsApp</h2><input type="date" id="pd"></div>
     <textarea id="pm" class="wab"></textarea>
     <div class="tools" style="margin:0"><button class="btn" id="pcp"><svg class="i"><use href="#i-copy"/></svg>Salin teks</button><a class="btn wa" id="pwa" target="_blank" rel="noopener"><svg class="i"><use href="#i-send"/></svg>Kirim lewat WhatsApp</a></div>
-    <p class="hint" style="margin:12px 0 0">Teks bisa diedit sebelum disalin. Hanya material yang dicentang yang disertakan.</p>
+    <p class="hint" style="margin:12px 0 0"><b id="pcount"></b> Teks bisa diedit sebelum disalin. Material yang dicentang dengan jumlah lebih dari 0 ikut disertakan, termasuk yang sedang tidak tampil di filter.</p>
+   </div>
+  </div>
+   <div id="plan-hist" hidden>
+    <div class="card"><div class="ch"><h2><span class="hi"><svg class="i"><use href="#i-clock"/></svg></span>Riwayat Rencana Pengambilan</h2></div><div id="rhist"></div></div>
    </div>
   </section>
 
@@ -247,15 +262,15 @@ const RAW=`4120538|BOX APP PL (Pengukuran Langsung)|SET|0|F
 3110025|KABEL TIC 2x10 MM|M|2570|F
 3110026|KABEL TIC 2x16 MM|M|0|F
 3110029|KABEL TIC 4x16 MM|M|1000|F
+3250046|MCB 1P 2A|BH|345|F
+3250048|MCB 1P 4A|BH|383|F
+3250050|MCB 1P 6A|BH|620|F
 3250052|MCB 1P 10A|BH|385|F
 3250054|MCB 1P 16A|BH|224|F
 3250056|MCB 1P 20A|BH|141|F
 3250058|MCB 1P 25A|BH|59|F
-3250046|MCB 1P 2A|BH|345|F
 3250059|MCB 1P 35A|BH|0|F
-3250048|MCB 1P 4A|BH|383|F
 3250060|MCB 1P 50A|BH|0|F
-3250050|MCB 1P 6A|BH|620|F
 3250097|MCB 3P 10A|BH|77|S
 3250099|MCB 3P 16A|BH|45|S
 3250100|MCB 3P 20A|BH|31|S
@@ -342,7 +357,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=n=>(+n).toLocaleString("id-ID",{maximumFractionDigits:2});
 const rd=n=>Math.round(n*1e4)/1e4;
-let store=null,me=null,trx=[],mins={},crits={},usul={},unsel=new Set(),planDirty=false,lastRows=[],opn=[],st="",pOnly=true,hType="",busy=false;
+let store=null,me=null,trx=[],mins={},crits={},usul={},rcn=[],rLast="",rOpen=new Set(),touched=false,savedSig="",selState=new Map(),pSt=new Set(["habis","tipis"]),pCr=new Set(["F"]),pq="",planDirty=false,lastRows=[],opn=[],st="",pOnly=true,hType="",busy=false;
 
 const critOf=m=>crits[m.no]||m.c;
 const defMin=m=>critOf(m)==="F"?(m.u==="M"?500:50):(m.u==="M"?50:2);
@@ -361,7 +376,7 @@ const dtm=t=>new Date(t).toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"s
 /* ---------- ikon, animasi, rencana pengambilan ---------- */
 const I=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
 function setNum(id,v){const el=$(id),from=+el.dataset.v||0;el.dataset.v=v;if(from===v){el.textContent=v;return}const t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/700);el.textContent=Math.round(from+(v-from)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
-let tt;function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2600)}
+let tt;function toast(t,ms=2600){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),ms)}
 function renderHero(){
  const h=new Date().getHours(),g=h<11?"Selamat pagi":h<15?"Selamat siang":h<18?"Selamat sore":"Selamat malam";
  const S=stockMap();let n=0;
@@ -369,15 +384,21 @@ function renderHero(){
  $("hero").innerHTML=`<div style="position:relative;z-index:1"><div class="hs">${g},</div><h2>${esc(me.n)}</h2><p>${n?`<b>${n} material Fast Moving</b> perlu segera diambil dari Gudang UP3 Banten Utara.`:"Semua material Fast Moving dalam kondisi aman."}</p></div>${n?`<button class="btn lt" data-go="plan">${I("truck")}Lihat rencana pengambilan</button>`:`<div class="okb">${I("shield")}</div>`}`;
 }
 const qOf=r=>usul[r.m.no]!=null?+usul[r.m.no]:rd(Math.max(r.mn*2-r.s,r.mn));
+const isSel=r=>selState.has(r.m.no)?selState.get(r.m.no):(usul[r.m.no]!=null?usul[r.m.no]>0:(r.k!=="aman"&&critOf(r.m)==="F"));
+function allRows(){
+ const S=stockMap(),ord={habis:0,tipis:1,aman:2};
+ const rows=MAT.map(m=>{const s=S[m.no],mn=minOf(m);return{m,s,mn,k:status(s,mn)}});
+  return rows;
+}
 function planList(){
- const S=stockMap();
- const rows=MAT.map(m=>{const s=S[m.no],mn=minOf(m);return{m,s,mn,k:status(s,mn)}}).filter(r=>r.k!=="aman"&&(!pOnly||critOf(r.m)==="F"));
- rows.sort((a,b)=>(a.k==="habis"?0:1)-(b.k==="habis"?0:1)||a.s/(a.mn||1)-b.s/(b.mn||1));
- return rows;
+ const q=pq.trim().toLowerCase();
+ return allRows().filter(r=>(!pSt.size||pSt.has(r.k))&&(!pCr.size||pCr.has(critOf(r.m)))&&(!q||r.m.nm.toLowerCase().includes(q)||r.m.no.includes(q)));
 }
 function buildMsg(){
- const ta=$("pm");if(document.activeElement===ta)return;
- const rows=planList().filter(r=>!unsel.has(r.m.no)&&qOf(r)>0);
+ const ta=$("pm");
+ const rows=allRows().filter(r=>isSel(r)&&qOf(r)>0);
+ $("pcount").textContent=$("pcount2").textContent=`${rows.length} material dipilih.`;updSave();
+ if(document.activeElement===ta)return;
  const dv=$("pd").value;let tgl="";
  if(dv){const[y,mo,d]=dv.split("-").map(Number);const hr=new Date(y,mo-1,d).toLocaleDateString("id-ID",{weekday:"long"});tgl=`${hr[0].toUpperCase()+hr.slice(1)}, ${String(d).padStart(2,"0")}/${String(mo).padStart(2,"0")}/${y}`}
  const uu=u=>({BH:"Bh",SET:"Set",M:"M",U:"Unit","-":""}[u]??u);
@@ -387,22 +408,43 @@ function buildMsg(){
 }
 function renderPlan(){
  const a=document.activeElement;
+ const chips=(set,key,items)=>items.map(([v,l])=>`<button class="pill ${set.has(v)?"on":""}" data-${key}="${v}">${l}</button>`).join("");
+ $("pst").innerHTML='<span class="hint">Status</span>'+chips(pSt,"fs",[["habis","Habis"],["tipis","Menipis"],["aman","Aman"]]);
+ $("pcr").innerHTML='<span class="hint">Kriteria</span>'+chips(pCr,"fc",[["F","Fast Moving"],["S","Slow Moving"]]);
  if(a&&a.classList&&a.classList.contains("uq")){planDirty=true;buildMsg();return}
  const rows=planList(),ed=me.l===1;
- $("pf").className="pill"+(pOnly?" on":"");
  $("pnote").textContent=ed?"Kolom usulan dapat Anda ubah.":"Usulan diatur oleh Kepala Gudang.";
+ $("pshow").textContent=`Menampilkan ${rows.length} dari ${MAT.length} material`;
  $("pb").innerHTML=rows.length?rows.map(r=>{const no=r.m.no,q=qOf(r),ov=usul[no]!=null;
-  return`<tr class="r-${r.k}"><td><input type="checkbox" class="ps" data-p="${no}" ${unsel.has(no)?"":"checked"}></td><td>${no}</td><td>${esc(r.m.nm)}</td><td class="n">${fmt(r.s)}</td><td class="n">${fmt(r.mn)}</td><td class="n">${ed?`<input type="number" min="0" step="any" class="uq" data-u="${no}" value="${q}">${ov?`<button class="ib" data-r="${no}" title="Kembalikan ke usulan otomatis">${I("reset")}</button>`:""}`:`<b>${fmt(q)}</b>`}</td><td>${esc(r.m.u)}</td><td>${badge(r.k)}</td></tr>`}).join(""):'<tr><td colspan="8" class="empty">Semua stok aman. Tidak ada rencana pengambilan.</td></tr>';
+  return`<tr class="r-${r.k}"><td><input type="checkbox" class="ps" data-p="${no}" ${isSel(r)?"checked":""}></td><td>${no}</td><td>${esc(r.m.nm)}</td><td>${crit(critOf(r.m))}</td><td class="n">${fmt(r.s)}</td><td class="n">${fmt(r.mn)}</td><td class="n">${ed?`<input type="number" min="0" step="any" class="uq" data-u="${no}" value="${q}">${ov?`<button class="ib" data-r="${no}" title="Kembalikan ke usulan otomatis">${I("reset")}</button>`:""}`:`<b>${fmt(q)}</b>`}</td><td>${esc(r.m.u)}</td><td>${badge(r.k)}</td></tr>`}).join(""):'<tr><td colspan="9" class="empty">Tidak ada material yang cocok dengan filter.</td></tr>';
+ $("pall").checked=rows.length>0&&rows.every(isSel);
  buildMsg();
 }
 
+/* ---------- simpan rencana & riwayat ---------- */
+const fdate=dv=>{if(!dv)return"";const[y,mo,d]=dv.split("-").map(Number);const hr=new Date(y,mo-1,d).toLocaleDateString("id-ID",{weekday:"long"});return`${hr[0].toUpperCase()+hr.slice(1)}, ${String(d).padStart(2,"0")}/${String(mo).padStart(2,"0")}/${y}`};
+const curSig=()=>JSON.stringify([$("pd").value,allRows().filter(r=>isSel(r)&&qOf(r)>0).map(r=>[r.m.no,qOf(r)])]);
+function updSave(){
+ const b=$("psv");if(!b||!me)return;
+ const ed=me.l===1,same=curSig()===savedSig;
+ b.hidden=!ed;b.disabled=busy||same;
+ b.innerHTML=same?I("shield")+"Tersimpan":I("send")+"Simpan Rencana";
+ $("pdirty").textContent=ed?(same?"Rencana ini sudah tersimpan di Riwayat Rencana.":"Belum disimpan. Rencana baru masuk database setelah tombol Simpan diklik."):"Hanya Kepala Gudang yang dapat menyimpan rencana.";
+}
+function renderRcn(){
+ const L=rcn.slice().sort((a,b)=>b.ts-a.ts);
+ $("rcnt").textContent=L.length||"";
+ const html=L.length?L.map(p=>`<details class="oc" data-id="${esc(p.id)}" ${rOpen.has(p.id)?"open":""}><summary><b>${esc(fdate(p.tgl)||"-")}</b> · ${(p.items||[]).length} material · disimpan ${dtm(p.ts)} oleh ${esc(p.role||p.by||"")}</summary><div class="tw"><table><thead><tr><th>No</th><th>Material</th><th class="n">Stok saat itu</th><th class="n">Usulan ambil</th><th>Sat.</th></tr></thead><tbody>${(p.items||[]).map((i,n)=>`<tr><td>${n+1}</td><td>${esc(i.nm)}</td><td class="n">${fmt(i.s)}</td><td class="n"><b>${fmt(i.q)}</b></td><td>${esc(i.u)}</td></tr>`).join("")}</tbody></table></div><div class="tools" style="margin:12px 0 0"><button class="btn s" data-cp="${esc(p.id)}">${I("copy")}Salin teks</button><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(p.teks||"")}">${I("send")}WhatsApp</a>${me.l===1?`<button class="btn d" data-del="${esc(p.id)}">Hapus</button>`:""}</div></details>`).join(""):'<div class="empty">Belum ada rencana yang disimpan.</div>';
+ if(html===rLast)return;rLast=html;$("rhist").innerHTML=html;
+}
+
 /* ---------- penyimpanan: Supabase (GitHub Pages) / db Claude / lokal ---------- */
-function supa(sb){return{kind:"supabase",
- sub(c,cb,er){const load=()=>sb.from("docs").select("id,data").eq("coll",c).then(r=>{if(r.error)throw r.error;cb(r.data.map(x=>({id:x.id,...x.data})))}).catch(er);load();setInterval(load,20000);sb.channel("rt-"+c).on("postgres_changes",{event:"*",schema:"public",table:"docs",filter:"coll=eq."+c},load).subscribe()},
- async add(c,d){const id=crypto.randomUUID();const r=await sb.from("docs").insert({coll:c,id,data:d});if(r.error)throw r.error;return id},
- async addMany(c,a){const r=await sb.from("docs").insert(a.map(d=>({coll:c,id:crypto.randomUUID(),data:d})));if(r.error)throw r.error},
- async set(c,id,d){const{id:_,...x}=d;const r=await sb.from("docs").upsert({coll:c,id,data:x});if(r.error)throw r.error},
- async del(c,id){const r=await sb.from("docs").delete().eq("coll",c).eq("id",id);if(r.error)throw r.error}}}
+function supa(sb){const L={};return{kind:"supabase",
+ sub(c,cb,er){const load=()=>sb.from("docs").select("id,data").eq("coll",c).then(r=>{if(r.error)throw r.error;cb(r.data.map(x=>({id:x.id,...x.data})))}).catch(er);L[c]=load;load();setInterval(load,20000);sb.channel("rt-"+c).on("postgres_changes",{event:"*",schema:"public",table:"docs",filter:"coll=eq."+c},load).subscribe()},
+ async add(c,d){const id=crypto.randomUUID();const r=await sb.from("docs").insert({coll:c,id,data:d});if(r.error)throw r.error;L[c]&&L[c]();return id},
+ async addMany(c,a){const r=await sb.from("docs").insert(a.map(d=>({coll:c,id:crypto.randomUUID(),data:d})));if(r.error)throw r.error;L[c]&&L[c]()},
+ async set(c,id,d){const{id:_,...x}=d;const r=await sb.from("docs").upsert({coll:c,id,data:x});if(r.error)throw r.error;L[c]&&L[c]()},
+ async del(c,id){const r=await sb.from("docs").delete().eq("coll",c).eq("id",id);if(r.error)throw r.error;L[c]&&L[c]()}}}
 function cdb(d){return{kind:"claude",
  sub(c,cb,er){d.collection(c).onSnapshot(s=>cb(s.docs.map(x=>({id:x.id,...x.data()}))),er)},
  async add(c,x){return(await d.collection(c).add(x)).id},
@@ -469,7 +511,7 @@ function buildOpn(){
 }
 function dfo(no,S){const i=document.querySelector(`.oi[data-i="${no}"]`),c=document.querySelector(`[data-df="${no}"]`);c.innerHTML=i.value===""?"–":dfx(rd(parseFloat(i.value)-S[no]))}
 function syncOpn(){const S=stockMap();document.querySelectorAll("[data-sys]").forEach(td=>td.textContent=fmt(S[td.dataset.sys]));document.querySelectorAll(".oi").forEach(i=>dfo(i.dataset.i,S))}
-const refresh=()=>{if(!me)return;renderHero();renderDash();renderPlan();renderHist();renderOpn();if(me.l===2)syncOpn();hint()};
+const refresh=()=>{if(!me)return;renderHero();renderDash();renderPlan();renderRcn();renderHist();renderOpn();if(me.l===2)syncOpn();hint()};
 function hint(){const m=pick();$("fh").textContent=m?`Stok saat ini: ${fmt(stockMap()[m.no])} ${m.u} · batas minimum ${fmt(minOf(m))}`:"Pilih material dari daftar."}
 function pick(){const v=$("fm").value.trim();const no=v.split(/\s+/)[0];return BYNO[no]||MAT.find(m=>(m.no+" — "+m.nm)===v)||null}
 const err=t=>{$("ban").innerHTML=t?`<div class="ban">${t}</div>`:""};
@@ -499,7 +541,6 @@ $("nav").onclick=e=>{const b=e.target.closest("[data-t]");if(b)show(b.dataset.t)
 $("q").oninput=$("fc").onchange=renderDash;
 $("sf").onclick=e=>{if(e.target.dataset.s!==undefined){st=e.target.dataset.s;renderDash()}};
 $("hf").onclick=e=>{if(e.target.dataset.h!==undefined){hType=e.target.dataset.h;renderHist()}};
-$("pf").onclick=()=>{pOnly=!pOnly;renderPlan()};
 $("fm").oninput=hint;
 
 /* ---------- transaksi ---------- */
@@ -515,7 +556,7 @@ $("fs").onclick=async()=>{
   await store.add("trx",{no:m.no,type,qty,by:me.id,role:me.n,ts:Date.now(),note:$("fn").value.trim()});
   say("ok",`Tersimpan: ${type==="in"?"masuk":"keluar"} ${fmt(qty)} ${esc(m.u)} · ${esc(m.nm)}`);
   $("fq").value="";$("fn").value="";$("fm").value="";hint();
- }catch(e){say("er","Gagal menyimpan. Periksa koneksi atau izin akses database.")}
+ }catch(e){say("er","Gagal menyimpan: "+esc((e&&e.message)||"periksa koneksi atau izin akses database")+".")}
 };
 $("hb").onclick=async e=>{
  const id=e.target.dataset.d;if(!id||!me||me.l!==1)return;
@@ -581,7 +622,7 @@ $("tb").onclick=async e=>{
  try{
   if(me.l===1&&r.c!==oldC)await store.set("kriteria",no,{c:r.c});
   if(r.min>=0&&r.min!==oldMin)await store.set("minimum",no,{min:r.min});
- }catch(x){err("Gagal menyimpan pengaturan material.")}
+ }catch(x){err("Gagal menyimpan pengaturan material: "+((x&&x.message)||x))}
 };
 
 /* ---------- ekspor dashboard ---------- */
@@ -619,18 +660,27 @@ $("exl").onclick=e=>{const k=e.target.dataset.x;if(k){$("exl").hidden=true;doExp
 document.addEventListener("click",()=>{$("exl").hidden=true});
 
 /* ---------- rencana pengambilan: aksi ---------- */
+$("pq").oninput=()=>{pq=$("pq").value;renderPlan()};
+$("pst").onclick=e=>{const b=e.target.closest("[data-fs]");if(!b)return;const v=b.dataset.fs;pSt.has(v)?pSt.delete(v):pSt.add(v);renderPlan()};
+$("pcr").onclick=e=>{const b=e.target.closest("[data-fc]");if(!b)return;const v=b.dataset.fc;pCr.has(v)?pCr.delete(v):pCr.add(v);renderPlan()};
+$("pall").onchange=()=>{const on=$("pall").checked;planList().forEach(r=>selState.set(r.m.no,on));touched=true;planDirty=false;renderPlan()};
 $("pb").onchange=async e=>{
  const t=e.target;
- if(t.classList.contains("ps")){t.checked?unsel.delete(t.dataset.p):unsel.add(t.dataset.p);buildMsg();return}
+ if(t.classList.contains("ps")){selState.set(t.dataset.p,t.checked);touched=true;buildMsg();return}
  if(t.classList.contains("uq")&&me.l===1){
-  const v=parseFloat(t.value);
+  const no=t.dataset.u,v=parseFloat(t.value);
   if(!(v>=0)){planDirty=true;return}
-  try{await store.set("usulan",t.dataset.u,{q:rd(v)})}catch(x){err("Gagal menyimpan usulan. Pastikan SQL pembaruan sudah dijalankan.")}
+  usul[no]=rd(v);selState.set(no,v>0);touched=true;
+  const cb=t.closest("tr").querySelector(".ps");if(cb)cb.checked=v>0;
+  buildMsg();
  }
 };
-$("pb").onclick=async e=>{const b=e.target.closest("[data-r]");if(!b||me.l!==1)return;try{await store.del("usulan",b.dataset.r)}catch(x){err("Gagal mengembalikan usulan.")}};
+$("pb").onclick=e=>{
+ const b=e.target.closest("[data-r]");if(!b||me.l!==1)return;
+ const no=b.dataset.r;delete usul[no];selState.delete(no);touched=true;planDirty=false;renderPlan();
+};
 $("pb").addEventListener("focusout",()=>{if(planDirty)setTimeout(()=>{planDirty=false;renderPlan()},0)});
-$("pd").onchange=buildMsg;
+$("pd").onchange=()=>{touched=true;buildMsg()};
 $("pm").oninput=()=>{$("pwa").href="https://wa.me/?text="+encodeURIComponent($("pm").value)};
 $("pcp").onclick=async()=>{
  const ta=$("pm");let ok=false;
@@ -640,13 +690,45 @@ $("pcp").onclick=async()=>{
 $("hero").onclick=e=>{if(e.target.closest("[data-go]"))show("plan")};
 $("qk").onclick=e=>{const u=e.target.dataset.u;if(u){$("uid").value=u;$("pw").focus()}};
 
+/* ---------- rencana: simpan, sub-menu, riwayat ---------- */
+$("psv").onclick=async()=>{
+ if(busy||!me||me.l!==1)return;
+ const sel=allRows().filter(r=>isSel(r)&&qOf(r)>0);
+ if(!$("pd").value){toast("Isi tanggal rencana terlebih dahulu.");return}
+ if(!sel.length){toast("Pilih minimal satu material dengan usulan lebih dari 0.");return}
+ const doc={ts:Date.now(),tgl:$("pd").value,by:me.id,role:me.n,teks:$("pm").value,items:sel.map(r=>({no:r.m.no,nm:r.m.nm,u:r.m.u,q:qOf(r),s:r.s,mn:r.mn}))};
+ busy=true;updSave();
+ try{await store.add("rencana",doc);savedSig=curSig();touched=false;toast("Rencana pengambilan tersimpan ke riwayat.")}
+ catch(x){const m=(x&&x.message)||String(x);toast("Rencana gagal disimpan: "+m+(/row-level|policy|permission/i.test(m)?" → Jalankan supabase-update-rencana.sql di Supabase.":""),9000)}
+ busy=false;updSave();
+};
+$("psub").onclick=e=>{
+ const b=e.target.closest("[data-pv]");if(!b)return;
+ $("plan-new").hidden=b.dataset.pv!=="new";$("plan-hist").hidden=b.dataset.pv!=="hist";
+ document.querySelectorAll("#psub button").forEach(x=>x.classList.toggle("on",x===b));
+};
+$("rhist").addEventListener("toggle",e=>{const el=e.target;if(el.dataset&&el.dataset.id){el.open?rOpen.add(el.dataset.id):rOpen.delete(el.dataset.id)}},true);
+$("rhist").onclick=async e=>{
+ const c=e.target.closest("[data-cp]"),d=e.target.closest("[data-del]");
+ if(c){
+  const p=rcn.find(x=>x.id===c.dataset.cp);if(!p)return;let ok=false;
+  try{await navigator.clipboard.writeText(p.teks||"");ok=true}catch(x){const ta=document.createElement("textarea");ta.value=p.teks||"";document.body.appendChild(ta);ta.select();try{ok=document.execCommand("copy")}catch(y){}ta.remove()}
+  toast(ok?"Teks disalin. Tinggal tempel di WhatsApp.":"Gagal menyalin teks.");return;
+ }
+ if(d&&me.l===1){
+  if(!await ask("Hapus rencana ini dari riwayat?","Hapus"))return;
+  try{await store.del("rencana",d.dataset.del)}catch(x){toast("Gagal menghapus: "+((x&&x.message)||x),7000)}
+ }
+};
+addEventListener("beforeunload",e=>{if(me&&me.l===1&&touched&&curSig()!==savedSig){e.preventDefault();e.returnValue=""}});
+
 /* ---------- mulai ---------- */
 (async()=>{
  await initStore();
  const er=()=>{$("dot").style.background="#ffb4ba"};
  store.sub("trx",d=>{trx=d;refresh()},er);
  store.sub("minimum",d=>{mins={};d.forEach(x=>mins[x.id]=x.min);refresh()},er);
- store.sub("usulan",d=>{usul={};d.forEach(x=>usul[x.id]=x.q);refresh()},er);
+ store.sub("rencana",d=>{rcn=d;refresh()},er);
  store.sub("kriteria",d=>{crits={};d.forEach(x=>crits[x.id]=x.c);refresh()},er);
  store.sub("opname",d=>{opn=d;refresh()},er);
  if(store.kind==="local"){err("Mode lokal: data belum tersinkron antar pengguna. Isi konfigurasi Supabase (lihat PANDUAN.md) atau buka lewat tautan Claude.");$("dot").style.background="#ffd27d"}
