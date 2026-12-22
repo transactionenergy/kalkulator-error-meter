@@ -5,98 +5,166 @@
 <title>Logistik Gudang PLN ULP Anyer</title>
 <meta name="claude:search" content="Aplikasi web logistik untuk memantau stok material gudang PLN ULP Anyer secara real time: dashboard stok menipis, input material masuk dan keluar sesuai peran pengguna, riwayat transaksi, dan rencana pengambilan material ke Gudang UP3 Banten Utara. Tampilan biru, mirip aplikasi inventori atau stock monitoring.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#eef4ff;--card:#fff;--tx:#12223f;--mu:#5b6b8a;--bd:#dbe6fb;--pr:#1d5fe0;--pr2:#0b3fa8;--pl:#e4eeff;
---ok:#0f9d6b;--okb:#dcf6ec;--wa:#b86e00;--wab:#fff0d1;--er:#d4303f;--erb:#ffe1e4;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1426;--card:#142040;--tx:#e8eefc;--mu:#93a4c8;--bd:#233560;--pr:#5b95ff;--pr2:#2a63d6;--pl:#1c2d57;--ok:#3ddba2;--okb:#0f3b2f;--wa:#ffc25c;--wab:#44330f;--er:#ff7d89;--erb:#4a1c23;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0c1426;--card:#142040;--tx:#e8eefc;--mu:#93a4c8;--bd:#233560;--pr:#5b95ff;--pr2:#2a63d6;--pl:#1c2d57;--ok:#3ddba2;--okb:#0f3b2f;--wa:#ffc25c;--wab:#44330f;--er:#ff7d89;--erb:#4a1c23;color-scheme:dark}
+--bg:#edf2fb;--card:#fff;--tx:#0b1b3a;--mu:#5d6f8f;--bd:#e0e8f5;--pr:#2563eb;--pl:#e7efff;--on:#fff;
+--ok:#059669;--okb:#d8f6e8;--wa:#b45309;--wab:#fff0d2;--er:#dc2626;--erb:#ffe1e3;
+--g:linear-gradient(135deg,#1d4ed8,#2563eb 55%,#0891b2);--sh:0 1px 2px rgba(11,27,58,.05),0 10px 28px rgba(37,99,235,.08);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070d1c;--card:#0f1a33;--tx:#e8eefc;--mu:#8fa2c6;--bd:#1b2a4d;--pr:#5b9dff;--pl:#15264a;--ok:#34d399;--okb:#0c3a2b;--wa:#fbbf24;--wab:#3b2c0b;--er:#fb7185;--erb:#43181f;--sh:0 10px 28px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#070d1c;--card:#0f1a33;--tx:#e8eefc;--mu:#8fa2c6;--bd:#1b2a4d;--pr:#5b9dff;--pl:#15264a;--ok:#34d399;--okb:#0c3a2b;--wa:#fbbf24;--wab:#3b2c0b;--er:#fb7185;--erb:#43181f;--sh:0 10px 28px rgba(0,0,0,.35);color-scheme:dark}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.hd{background:linear-gradient(135deg,var(--pr2),var(--pr));color:#fff;padding:18px 16px 54px}
-.wrap{max-width:1100px;margin:0 auto;padding:0 14px}
-.hd .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:0}
-.hd h1{margin:0;font-size:20px}.hd small{opacity:.85}
-.chip{background:rgba(255,255,255,.18);border-radius:99px;padding:6px 12px;font-size:13px;display:inline-flex;gap:8px;align-items:center}
-.btn{border:0;border-radius:10px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer;background:var(--pr);color:#fff}
-.btn.s{background:var(--pl);color:var(--pr)}.btn.w{background:rgba(255,255,255,.2);color:#fff;padding:6px 12px}.btn.d{background:var(--erb);color:var(--er);padding:4px 10px}
-main{margin-top:-38px;padding-bottom:40px}
-.nav{display:flex;gap:6px;background:var(--card);border-radius:14px;padding:6px;box-shadow:0 4px 18px rgba(29,95,224,.14);overflow-x:auto;margin-bottom:16px}
-.nav button{flex:1;white-space:nowrap;border:0;background:none;color:var(--mu);padding:9px 14px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
-.nav button.on{background:var(--pr);color:#fff}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:16px;box-shadow:0 2px 10px rgba(29,95,224,.07)}
-.card h2{margin:0 0 12px;font-size:17px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
-.st{border-radius:16px;padding:14px 16px;color:#fff}.st b{display:block;font-size:28px;line-height:1.1}.st span{font-size:13px;opacity:.92}
-.s1{background:linear-gradient(135deg,#1d5fe0,#5b95ff)}.s2{background:linear-gradient(135deg,#0f9d6b,#3ddba2);color:#06291d}.s3{background:linear-gradient(135deg,#f0a000,#ffcf5c);color:#3d2900}.s4{background:linear-gradient(135deg,#d4303f,#ff7d89)}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-input,select{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:9px 12px;min-width:0}
-input:focus,select:focus{outline:2px solid var(--pr);outline-offset:0}
-.tools input{flex:1;min-width:180px}
-.pill{border:1px solid var(--bd);background:var(--card);color:var(--mu);border-radius:99px;padding:6px 13px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
-.pill.on{background:var(--pl);color:var(--pr);border-color:var(--pr)}
-.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
-th{text-align:left;color:var(--mu);font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:8px;border-bottom:2px solid var(--bd);white-space:nowrap}
-td{padding:9px 8px;border-bottom:1px solid var(--bd);vertical-align:middle}tr:hover td{background:var(--pl)}
-.n{text-align:right;font-variant-numeric:tabular-nums}
-.bd{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700;white-space:nowrap}
-.aman{background:var(--okb);color:var(--ok)}.tipis{background:var(--wab);color:var(--wa)}.habis{background:var(--erb);color:var(--er)}.in{background:var(--okb);color:var(--ok)}.out{background:var(--erb);color:var(--er)}.fm{background:var(--pl);color:var(--pr)}.sm{background:var(--bg);color:var(--mu)}
-.fg{display:grid;gap:14px;max-width:520px}.fg label{display:grid;gap:5px;font-weight:600;font-size:14px}
-.hint{font-size:13px;color:var(--mu);font-weight:400}.msg{padding:10px 14px;border-radius:10px;font-size:14px;margin-top:4px}.msg.ok{background:var(--okb);color:var(--ok)}.msg.er{background:var(--erb);color:var(--er)}
-.ban{background:var(--wab);color:var(--wa);padding:10px 14px;border-radius:12px;margin-bottom:14px;font-size:14px}
-.live{width:9px;height:9px;border-radius:50%;background:#7dffc4;display:inline-block}
-#login{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(160deg,var(--pr2),var(--pr))}
-#login .card{width:min(400px,100%);padding:26px}.logo{font-size:40px}
-.ov{position:fixed;inset:0;background:rgba(8,20,50,.55);display:grid;place-items:center;padding:16px;z-index:20}
-.ov .card{width:min(380px,100%);margin:0}
-.rw{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
-.empty{color:var(--mu);text-align:center;padding:22px}
 [hidden]{display:none!important}
-#login{position:fixed;inset:0;z-index:30;min-height:0;overflow:auto}
+body{margin:0;color:var(--tx);font:13px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;background:radial-gradient(900px 420px at 100% -10%,rgba(37,99,235,.13),transparent),radial-gradient(700px 420px at -10% 30%,rgba(6,182,212,.10),transparent),var(--bg);background-attachment:fixed}
+.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+.hd{background:var(--g);color:#fff;padding:18px 0 70px;position:relative;overflow:hidden}
+.hd::before,.hd::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.09)}
+.hd::before{width:380px;height:380px;right:-90px;top:-190px}.hd::after{width:220px;height:220px;left:28%;bottom:-140px}
+.hd .wrap{position:relative;z-index:1;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.br,.us{display:flex;gap:12px;align-items:center}
+.lg{width:42px;height:42px;border-radius:13px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.32);display:grid;place-items:center;flex:none}.lg .i{width:22px;height:22px}
+.hd h1{margin:0;font-size:18px;font-weight:800;letter-spacing:-.01em;line-height:1.2}.hd small{opacity:.82;font-size:12px}
+.lv{display:inline-flex;gap:7px;align-items:center;background:rgba(255,255,255,.16);border-radius:99px;padding:4px 11px;font-size:12px;font-weight:700}
+.live{width:8px;height:8px;border-radius:50%;background:#4ade80;display:inline-block;box-shadow:0 0 0 0 rgba(74,222,128,.7);animation:pu 2s infinite}
+@keyframes pu{70%{box-shadow:0 0 0 7px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.av{width:38px;height:38px;border-radius:50%;background:#fff;color:#1d4ed8;font-weight:800;display:grid;place-items:center;font-size:13px}
+.un{line-height:1.25}.un b{display:block;font-size:13px}.un small{font-size:11px}
+.ib2{width:38px;height:38px;border-radius:12px;border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;cursor:pointer}.ib2:hover{background:rgba(255,255,255,.26)}
+main{margin-top:-46px;position:relative;z-index:2;padding-bottom:60px}
+.nav{display:flex;gap:4px;background:var(--card);border-radius:18px;padding:6px;box-shadow:var(--sh);border:1px solid var(--bd);overflow-x:auto;margin-bottom:18px}
+.nav button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border:0;background:none;color:var(--mu);padding:11px 16px;border-radius:13px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap;transition:.2s}
+.nav button:hover{background:var(--pl);color:var(--pr)}.nav button.on{background:var(--g);color:#fff;box-shadow:0 6px 16px rgba(37,99,235,.35)}
+.cnt{background:#fff;color:#1d4ed8;border-radius:99px;font-size:11px;padding:0 7px;font-weight:800}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:24px;border-radius:22px;color:#fff;margin-bottom:16px;background:linear-gradient(120deg,#0f2f8a,#2563eb 60%,#22d3ee);position:relative;overflow:hidden;box-shadow:0 14px 34px rgba(37,99,235,.3)}
+.hero::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;right:-60px;top:-100px;background:rgba(255,255,255,.12)}
+.hero h2{margin:2px 0 6px;font-size:22px;font-weight:800}.hero p{margin:0;opacity:.94}.hs{opacity:.85;font-weight:500}
+.btn.lt{background:#fff;color:#1d4ed8;position:relative;z-index:1}
+.okb{width:58px;height:58px;border-radius:18px;background:rgba(255,255,255,.2);display:grid;place-items:center;position:relative;z-index:1}.okb .i{width:30px;height:30px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:16px}
+.st{display:flex;align-items:center;gap:14px;padding:18px;border-radius:20px;color:#fff;box-shadow:0 12px 26px var(--sc);position:relative;overflow:hidden;transition:transform .2s}
+.st:hover{transform:translateY(-3px)}.st::after{content:"";position:absolute;right:-26px;bottom:-36px;width:104px;height:104px;border-radius:50%;background:rgba(255,255,255,.15)}
+.si{width:48px;height:48px;border-radius:15px;background:rgba(255,255,255,.22);display:grid;place-items:center;flex:none}.si .i{width:24px;height:24px}
+.st b{display:block;font-size:28px;font-weight:800;line-height:1}.st span{font-size:13px;opacity:.95}
+.s1{background:linear-gradient(135deg,#2563eb,#38bdf8);--sc:rgba(37,99,235,.3)}.s2{background:linear-gradient(135deg,#059669,#34d399);--sc:rgba(5,150,105,.28)}
+.s3{background:linear-gradient(135deg,#f97316,#fbbf24);--sc:rgba(249,115,22,.28)}.s4{background:linear-gradient(135deg,#e11d48,#fb7185);--sc:rgba(225,29,72,.28)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:22px;margin-bottom:16px;box-shadow:var(--sh)}
+.card h2{margin:0 0 14px;font-size:15px;font-weight:800;display:flex;align-items:center;gap:10px}
+.hi{width:32px;height:32px;border-radius:10px;background:var(--g);color:#fff;display:grid;place-items:center;flex:none}.hi .i{width:17px;height:17px}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}.ch h2{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:12px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer;background:var(--g);color:#fff;box-shadow:0 6px 16px rgba(37,99,235,.28);transition:transform .15s,box-shadow .15s;text-decoration:none}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(37,99,235,.34)}
+.btn.s{background:var(--pl);color:var(--pr);box-shadow:none}.btn.d{background:var(--erb);color:var(--er);box-shadow:none;padding:5px 11px}
+.btn.wa{background:linear-gradient(135deg,#16a34a,#22c55e);box-shadow:0 6px 16px rgba(22,163,74,.3)}
+.btn.big{width:100%;padding:13px}
+.ib{border:0;background:var(--pl);color:var(--pr);border-radius:8px;width:28px;height:28px;display:inline-grid;place-items:center;cursor:pointer;margin-left:6px;vertical-align:middle}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tools input{flex:1;min-width:180px}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:9px 12px;min-width:0}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pr);box-shadow:0 0 0 4px var(--pl)}
+.pill{border:1px solid var(--bd);background:var(--card);color:var(--mu);border-radius:99px;padding:6px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.pill.on{background:var(--g);color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(37,99,235,.3)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}
+th{text-align:left;color:var(--mu);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:9px 10px;border-bottom:2px solid var(--bd);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--bd);vertical-align:middle}tbody tr:last-child td{border-bottom:0}tbody tr:hover td{background:var(--pl)}
+.r-habis td:first-child{box-shadow:inset 3px 0 0 var(--er)}.r-tipis td:first-child{box-shadow:inset 3px 0 0 #f59e0b}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+.mc{display:flex;align-items:center;gap:10px}.mi{width:34px;height:34px;border-radius:10px;background:var(--pl);display:grid;place-items:center;font-size:17px;flex:none}
+.bar{height:5px;border-radius:9px;background:var(--bd);margin:5px 0 0 auto;min-width:70px;overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;transition:width .6s}
+.bar i.aman{background:linear-gradient(90deg,#10b981,#34d399)}.bar i.tipis{background:linear-gradient(90deg,#f59e0b,#fbbf24)}.bar i.habis{background:var(--er)}
+.bd{display:inline-block;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.bd.aman::before,.bd.tipis::before,.bd.habis::before,.bd.in::before,.bd.out::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:1px}
+.aman,.in{background:var(--okb);color:var(--ok)}.tipis{background:var(--wab);color:var(--wa)}.habis,.out{background:var(--erb);color:var(--er)}.fm{background:var(--pl);color:var(--pr)}.sm{background:var(--bd);color:var(--mu)}
+.fg{display:grid;gap:16px;max-width:520px}.fg label{display:grid;gap:6px;font-weight:700;font-size:13px}
+.if{position:relative;display:flex;align-items:center}.if .i{position:absolute;left:13px;color:var(--mu)}.if input{padding-left:40px;width:100%}
+.hint{font-size:12.5px;color:var(--mu);font-weight:400}
+.msg{padding:10px 14px;border-radius:12px;font-size:13px;margin-top:4px}.msg.ok{background:var(--okb);color:var(--ok)}.msg.er{background:var(--erb);color:var(--er)}
+.ban{background:var(--wab);color:var(--wa);padding:11px 14px;border-radius:12px;margin-bottom:14px;font-size:13px;font-weight:600}
+.wab{width:100%;min-height:250px;background:#e3f9ec;color:#0b1b3a;border-color:#bfeacf;border-radius:16px;padding:16px;line-height:1.7;resize:vertical;margin-bottom:12px}
+.mn{position:relative}
+.lst{position:absolute;right:0;top:calc(100% + 6px);background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:5px;min-width:170px;box-shadow:0 14px 34px rgba(11,27,58,.18);z-index:10}
+.lst button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 12px;border-radius:9px;font:inherit;font-weight:600;color:var(--tx);cursor:pointer}.lst button:hover{background:var(--pl);color:var(--pr)}
+#login{position:fixed;inset:0;z-index:30;overflow:auto;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#0a2467,#1d4ed8 50%,#0891b2)}
+.bl{position:absolute;border-radius:50%;opacity:.35;animation:fl 9s ease-in-out infinite alternate}
+.b1{width:340px;height:340px;background:#22d3ee;left:-90px;top:-80px}.b2{width:280px;height:280px;background:#6366f1;right:-60px;bottom:-60px;animation-delay:-3s}.b3{width:150px;height:150px;background:#fff;right:18%;top:12%;opacity:.12;animation-delay:-5s}
+@keyframes fl{to{transform:translate(30px,24px) scale(1.08)}}
+.lc{--card:#fff;--tx:#0b1b3a;--bd:#e0e8f5;--mu:#5d6f8f;--bg:#f3f7ff;--pl:#e7efff;--pr:#2563eb;position:relative;width:min(400px,100%);background:#fff;color:var(--tx);border-radius:26px;padding:30px;box-shadow:0 30px 70px rgba(0,0,20,.4)}
+.lh{text-align:center;margin-bottom:22px}.lh h2{margin:14px 0 4px;font-size:24px;font-weight:800}.lh p{margin:0;color:var(--mu);font-size:13px}
+.lg.big{width:62px;height:62px;border-radius:19px;margin:0 auto;background:var(--g);box-shadow:0 14px 28px rgba(37,99,235,.4);border:0;color:#fff}.lg.big .i{width:30px;height:30px}
+.qk{margin-top:20px;text-align:center;color:var(--mu);font-size:12px}.qk div{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.qk button{border:1px solid var(--bd);background:var(--bg);color:var(--pr);border-radius:99px;padding:5px 12px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.ov{position:fixed;inset:0;background:rgba(7,13,28,.55);backdrop-filter:blur(3px);display:grid;place-items:center;padding:16px;z-index:40}
+.ov .card{width:min(420px,100%);margin:0}
+.rw{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.empty{color:var(--mu);text-align:center;padding:26px}
 .fo{animation:fo .5s ease forwards}@keyframes fo{to{opacity:0;transform:scale(1.03)}}
 .fi{animation:fi .55s ease}@keyframes fi{from{opacity:0;transform:translateY(10px)}}
-.oc{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-bottom:10px}.oc summary{cursor:pointer;padding:4px 0}
-.oi{width:110px}
+.oc{border:1px solid var(--bd);border-radius:14px;padding:10px 14px;margin-bottom:10px}.oc summary{cursor:pointer;padding:4px 0}
+.oi,.uq{width:110px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:#0b1b3a;color:#fff;padding:11px 18px;border-radius:14px;opacity:0;pointer-events:none;transition:.3s;z-index:60;font-weight:600;box-shadow:0 14px 34px rgba(0,0,0,.3);max-width:90vw}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.ibtn{width:32px;height:32px;padding:0;border-radius:10px}.ibtn .i{width:16px;height:16px;pointer-events:none}
+@media (max-width:640px){
+body{font-size:12.5px}
+.wrap{padding:0 12px}
+.hd{padding:14px 0 62px}.hd h1{font-size:15px}.lg{width:36px;height:36px;border-radius:11px}.lg .i{width:19px;height:19px}
+.lv{display:none}.un b{font-size:12px}.un small{font-size:10px}.av{width:34px;height:34px;font-size:12px}.ib2{width:34px;height:34px}
+main{margin-top:-42px}
+.nav{padding:4px;gap:2px;border-radius:15px}.nav button{padding:9px 12px;font-size:12px;gap:6px;border-radius:11px}.nav .i{width:16px;height:16px}
+.hero{padding:18px;border-radius:18px}.hero h2{font-size:19px}.hero p{font-size:12.5px}
+.stats{grid-template-columns:1fr 1fr;gap:10px}.st{padding:13px;gap:10px;border-radius:16px}.si{width:38px;height:38px;border-radius:12px}.si .i{width:20px;height:20px}.st b{font-size:23px}.st span{font-size:11.5px}
+.card{padding:14px;border-radius:16px}.card h2{font-size:14px}.hi{width:28px;height:28px}.hi .i{width:15px;height:15px}
+table{font-size:12px}th{font-size:10px;padding:7px 6px}td{padding:8px 6px}
+.bd{font-size:11px;padding:2px 8px}.mi{display:none}
+.btn{padding:9px 14px;font-size:12.5px}.pill{font-size:12px;padding:5px 11px}
+input,select,textarea{font-size:16px;padding:8px 10px}
+.oi,.uq{width:84px}
+.wab{font-size:14px;min-height:220px}
+.lc{padding:24px}.lh h2{font-size:21px}
+}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol><symbol id="i-truck" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol><symbol id="i-clip" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol><symbol id="i-xc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol><symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></symbol><symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol><symbol id="i-reset" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol></svg>
 <div id="login">
- <div class="card">
-  <div class="logo">📦</div>
-  <h2 style="font-size:21px;margin:6px 0 2px">Logistik Gudang ULP Anyer</h2>
-  <p class="hint" style="margin:0 0 16px">PT PLN (Persero) UP3 Banten Utara · pemantauan stok material real time</p>
+ <div class="bl b1"></div><div class="bl b2"></div><div class="bl b3"></div>
+ <div class="lc">
+  <div class="lh"><div class="lg big"><svg class="i"><use href="#i-zap"/></svg></div><h2>Logistik Gudang</h2><p>PLN ULP Anyer · pemantauan stok material real time</p></div>
   <div class="fg">
-   <label>User ID<input id="uid" list="ulist" autocomplete="username" placeholder="56130.PICGUDANG"></label>
-   <label>Password<input id="pw" type="password" autocomplete="current-password" placeholder="Password"></label>
-   <button class="btn" id="go">Masuk</button>
+   <label>User ID<div class="if"><svg class="i"><use href="#i-user"/></svg><input id="uid" list="ulist" autocomplete="username" placeholder="56130.PICGUDANG"></div></label>
+   <label>Password<div class="if"><svg class="i"><use href="#i-lock"/></svg><input id="pw" type="password" autocomplete="current-password" placeholder="Password"></div></label>
+   <button class="btn big" id="go">Masuk</button>
    <div id="lerr"></div>
   </div>
+  <div class="qk"><span>Masuk cepat sebagai</span><div id="qk"><button data-u="56130.KEPALAGUDANG">Kepala Gudang</button><button data-u="56130.PICGUDANG">PIC Gudang</button><button data-u="56130.YANBUNG">Penyambungan</button><button data-u="56130.PERIODIK">Pemeliharaan Meter</button></div></div>
   <datalist id="ulist"><option value="56130.KEPALAGUDANG"><option value="56130.PICGUDANG"><option value="56130.YANBUNG"><option value="56130.PERIODIK"></datalist>
  </div>
 </div>
 
 <div id="app" hidden>
  <div class="hd"><div class="wrap">
-  <div><h1>📦 Logistik Gudang PLN ULP Anyer</h1><small>Pemantauan pergerakan material real time</small></div>
-  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-   <span class="chip"><span class="live" id="dot"></span><span id="who"></span></span>
-   <button class="btn w" id="out">Keluar</button>
-  </div>
+  <div class="br"><div class="lg"><svg class="i"><use href="#i-zap"/></svg></div><div><h1>Logistik Gudang</h1><small>PLN ULP Anyer · real time</small></div></div>
+  <div class="us"><span class="lv"><span class="live" id="dot"></span>Live</span><div class="av" id="av"></div><div class="un"><b id="wn"></b><small id="wi"></small></div><button class="ib2" id="out" title="Keluar"><svg class="i"><use href="#i-out"/></svg></button></div>
  </div></div>
  <main class="wrap">
   <div id="ban"></div>
   <div class="nav" id="nav">
-   <button data-t="dash" class="on">Dashboard</button>
-   <button data-t="plan">Rencana Pengambilan</button>
-   <button data-t="form">Input Material</button>
-   <button data-t="hist">Riwayat</button>
-   <button data-t="opn" id="nopn" hidden>Opname Harian</button>
+   <button data-t="dash" class="on"><svg class="i"><use href="#i-dash"/></svg>Dashboard</button>
+   <button data-t="plan"><svg class="i"><use href="#i-truck"/></svg>Rencana Pengambilan</button>
+   <button data-t="form"><svg class="i"><use href="#i-plus"/></svg>Input Material</button>
+   <button data-t="hist"><svg class="i"><use href="#i-clock"/></svg>Riwayat</button>
+   <button data-t="opn" id="nopn" hidden><svg class="i"><use href="#i-clip"/></svg>Opname Harian</button>
   </div>
 
   <section id="v-dash">
-   <div class="stats" id="stats"></div>
+   <div class="hero" id="hero"></div>
+   <div class="stats">
+    <div class="st s1"><div class="si"><svg class="i"><use href="#i-box"/></svg></div><div><b id="n1">0</b><span>Jenis material</span></div></div>
+    <div class="st s2"><div class="si"><svg class="i"><use href="#i-shield"/></svg></div><div><b id="n2">0</b><span>Stok aman</span></div></div>
+    <div class="st s3"><div class="si"><svg class="i"><use href="#i-alert"/></svg></div><div><b id="n3">0</b><span>Stok menipis</span></div></div>
+    <div class="st s4"><div class="si"><svg class="i"><use href="#i-xc"/></svg></div><div><b id="n4">0</b><span>Stok habis</span></div></div>
+   </div>
    <div class="card">
-    <h2>Stok Material</h2>
+    <div class="ch"><h2><span class="hi"><svg class="i"><use href="#i-box"/></svg></span>Stok Material</h2><div class="mn"><button class="btn s" id="exb"><svg class="i"><use href="#i-down"/></svg>Ekspor</button><div class="lst" id="exl" hidden><button data-x="pdf">PDF</button><button data-x="xlsx">Excel (.xlsx)</button><button data-x="csv">CSV</button></div></div></div>
     <div class="tools"><input id="q" placeholder="Cari nomor atau nama material…">
      <select id="fc"><option value="">Semua kriteria</option><option value="F">Fast Moving</option><option value="S">Slow Moving</option></select></div>
     <div class="tools" id="sf"></div>
@@ -106,16 +174,22 @@ td{padding:9px 8px;border-bottom:1px solid var(--bd);vertical-align:middle}tr:ho
 
   <section id="v-plan" hidden>
    <div class="card">
-    <h2>Rencana Pengambilan ke Gudang UP3 Banten Utara</h2>
-    <p class="hint" style="margin-top:-6px">Daftar material yang stoknya habis atau di bawah batas minimum. Usulan jumlah = sampai 2× batas minimum.</p>
+    <div class="ch"><h2><span class="hi"><svg class="i"><use href="#i-truck"/></svg></span>Rencana Pengambilan</h2><span class="hint">Tujuan: Gudang UP3 Banten Utara</span></div>
+    <p class="hint" style="margin:-4px 0 12px">Material yang habis atau di bawah batas minimum. Usulan awal = sampai 2× batas minimum. <b id="pnote"></b></p>
     <div class="tools"><button class="pill on" id="pf">Hanya Fast Moving</button></div>
-    <div class="tw"><table><thead><tr><th>Nomor</th><th>Material</th><th class="n">Stok</th><th class="n">Min.</th><th class="n">Usulan ambil</th><th>Sat.</th><th>Status</th></tr></thead><tbody id="pb"></tbody></table></div>
+    <div class="tw"><table><thead><tr><th></th><th>Nomor</th><th>Material</th><th class="n">Stok</th><th class="n">Min.</th><th class="n">Usulan ambil</th><th>Sat.</th><th>Status</th></tr></thead><tbody id="pb"></tbody></table></div>
+   </div>
+   <div class="card">
+    <div class="ch"><h2><span class="hi"><svg class="i"><use href="#i-send"/></svg></span>Pesan WhatsApp</h2><input type="date" id="pd"></div>
+    <textarea id="pm" class="wab"></textarea>
+    <div class="tools" style="margin:0"><button class="btn" id="pcp"><svg class="i"><use href="#i-copy"/></svg>Salin teks</button><a class="btn wa" id="pwa" target="_blank" rel="noopener"><svg class="i"><use href="#i-send"/></svg>Kirim lewat WhatsApp</a></div>
+    <p class="hint" style="margin:12px 0 0">Teks bisa diedit sebelum disalin. Hanya material yang dicentang yang disertakan.</p>
    </div>
   </section>
 
   <section id="v-form" hidden>
    <div class="card">
-    <h2>Input Pergerakan Material</h2>
+    <h2><span class="hi"><svg class="i"><use href="#i-plus"/></svg></span>Input Pergerakan Material</h2>
     <div class="fg">
      <label>Jenis transaksi<select id="ft"></select></label>
      <label>Material<input id="fm" list="mlist" placeholder="Ketik nomor atau nama material…" autocomplete="off"><span class="hint" id="fh">Pilih material dari daftar.</span></label>
@@ -130,7 +204,7 @@ td{padding:9px 8px;border-bottom:1px solid var(--bd);vertical-align:middle}tr:ho
 
   <section id="v-hist" hidden>
    <div class="card">
-    <h2>Riwayat Transaksi</h2>
+    <h2><span class="hi"><svg class="i"><use href="#i-clock"/></svg></span>Riwayat Transaksi</h2>
     <div class="tools" id="hf"></div>
     <div class="tw"><table><thead><tr><th>Waktu</th><th>Jenis</th><th>Material</th><th class="n">Jumlah</th><th>Petugas</th><th>Keterangan</th><th></th></tr></thead><tbody id="hb"></tbody></table></div>
    </div>
@@ -139,23 +213,25 @@ td{padding:9px 8px;border-bottom:1px solid var(--bd);vertical-align:middle}tr:ho
   <section id="v-opn" hidden>
    <div id="opn-pic" hidden>
     <div class="card">
-     <h2>Update Stok Harian</h2>
+     <h2><span class="hi"><svg class="i"><use href="#i-clip"/></svg></span>Update Stok Harian</h2>
      <p class="hint" style="margin-top:-6px">Isi jumlah stok fisik material yang dicek hari ini. Material yang dikosongkan tidak diajukan. Hasil baru berlaku setelah disetujui Kepala Gudang.</p>
      <div class="tools"><input id="oq" placeholder="Cari material…"><button class="btn" id="os">Kirim untuk Persetujuan</button></div>
      <div id="om"></div>
      <div class="tw" style="max-height:60vh;overflow:auto"><table><thead><tr><th>Nomor</th><th>Material</th><th class="n">Stok sistem</th><th>Stok fisik</th><th class="n">Selisih</th><th>Sat.</th></tr></thead><tbody id="ob"></tbody></table></div>
     </div>
-    <div class="card"><h2>Pengajuan Saya</h2><div id="omine"></div></div>
+    <div class="card"><h2><span class="hi"><svg class="i"><use href="#i-clip"/></svg></span>Pengajuan Saya</h2><div id="omine"></div></div>
    </div>
    <div id="opn-kep" hidden>
-    <div class="card"><h2>Menunggu Persetujuan</h2><div id="opend"></div></div>
-    <div class="card"><h2>Riwayat Opname (Stok Awal)</h2><div id="ohist"></div></div>
+    <div class="card"><h2><span class="hi"><svg class="i"><use href="#i-clip"/></svg></span>Menunggu Persetujuan</h2><div id="opend"></div></div>
+    <div class="card"><h2><span class="hi"><svg class="i"><use href="#i-clip"/></svg></span>Riwayat Opname (Stok Awal)</h2><div id="ohist"></div></div>
    </div>
   </section>
  </main>
 </div>
+<div id="toast"></div>
 <div id="modal"></div>
 
+<script src="config.js"></script>
 <script>
 const RAW=`4120538|BOX APP PL (Pengukuran Langsung)|SET|0|F
 4120096|BOX APP TERPADU 160 A (105 KVA)|SET|0|S
@@ -261,14 +337,15 @@ const BYNO=Object.fromEntries(MAT.map(m=>[m.no,m]));
 const USERS={"56130.KEPALAGUDANG":{n:"Kepala Gudang",l:1},"56130.PICGUDANG":{n:"PIC Gudang",l:2},"56130.YANBUNG":{n:"Admin Gudang Penyambungan",l:3},"56130.PERIODIK":{n:"Admin Gudang Pemeliharaan Meter",l:3}};
 const PASS="123456";
 /* Untuk GitHub Pages: isi dengan Project URL dan anon key dari Supabase (lihat PANDUAN.md). Kosong = pakai penyimpanan bawaan Claude. */
-const CFG={url:"https://dacflzybijmxjgvhllez.supabase.co",key:"sb_publishable_fFc_lnDmTvAX9H3rS4sRfw_hF38u7sr"};
+const CFG=window.GUDANG_CFG||{url:"",key:""};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=n=>(+n).toLocaleString("id-ID",{maximumFractionDigits:2});
 const rd=n=>Math.round(n*1e4)/1e4;
-let store=null,me=null,trx=[],mins={},opn=[],st="",pOnly=true,hType="",busy=false;
+let store=null,me=null,trx=[],mins={},crits={},usul={},unsel=new Set(),planDirty=false,lastRows=[],opn=[],st="",pOnly=true,hType="",busy=false;
 
-const defMin=m=>m.c==="F"?(m.u==="M"?500:50):(m.u==="M"?50:2);
+const critOf=m=>crits[m.no]||m.c;
+const defMin=m=>critOf(m)==="F"?(m.u==="M"?500:50):(m.u==="M"?50:2);
 const minOf=m=>mins[m.no]!=null?+mins[m.no]:defMin(m);
 function stockMap(){const s={};MAT.forEach(m=>s[m.no]=m.b);trx.forEach(t=>{if(s[t.no]!=null)s[t.no]=rd(s[t.no]+(t.type==="out"?-t.qty:+t.qty))});return s}
 const status=(s,min)=>s<=0?"habis":s<=min?"tipis":"aman";
@@ -280,6 +357,44 @@ const ol={pending:["tipis","Menunggu"],approved:["aman","Disetujui"],rejected:["
 const ob=k=>`<span class="bd ${ol[k][0]}">${ol[k][1]}</span>`;
 const dfx=d=>d>0?`<span style="color:var(--ok)">+${fmt(d)}</span>`:d<0?`<span style="color:var(--er)">${fmt(d)}</span>`:"0";
 const dtm=t=>new Date(t).toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"});
+
+/* ---------- ikon, animasi, rencana pengambilan ---------- */
+const I=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
+function setNum(id,v){const el=$(id),from=+el.dataset.v||0;el.dataset.v=v;if(from===v){el.textContent=v;return}const t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/700);el.textContent=Math.round(from+(v-from)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+let tt;function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2600)}
+function renderHero(){
+ const h=new Date().getHours(),g=h<11?"Selamat pagi":h<15?"Selamat siang":h<18?"Selamat sore":"Selamat malam";
+ const S=stockMap();let n=0;
+ MAT.forEach(m=>{if(critOf(m)==="F"&&status(S[m.no],minOf(m))!=="aman")n++});
+ $("hero").innerHTML=`<div style="position:relative;z-index:1"><div class="hs">${g},</div><h2>${esc(me.n)}</h2><p>${n?`<b>${n} material Fast Moving</b> perlu segera diambil dari Gudang UP3 Banten Utara.`:"Semua material Fast Moving dalam kondisi aman."}</p></div>${n?`<button class="btn lt" data-go="plan">${I("truck")}Lihat rencana pengambilan</button>`:`<div class="okb">${I("shield")}</div>`}`;
+}
+const qOf=r=>usul[r.m.no]!=null?+usul[r.m.no]:rd(Math.max(r.mn*2-r.s,r.mn));
+function planList(){
+ const S=stockMap();
+ const rows=MAT.map(m=>{const s=S[m.no],mn=minOf(m);return{m,s,mn,k:status(s,mn)}}).filter(r=>r.k!=="aman"&&(!pOnly||critOf(r.m)==="F"));
+ rows.sort((a,b)=>(a.k==="habis"?0:1)-(b.k==="habis"?0:1)||a.s/(a.mn||1)-b.s/(b.mn||1));
+ return rows;
+}
+function buildMsg(){
+ const ta=$("pm");if(document.activeElement===ta)return;
+ const rows=planList().filter(r=>!unsel.has(r.m.no)&&qOf(r)>0);
+ const dv=$("pd").value;let tgl="";
+ if(dv){const[y,mo,d]=dv.split("-").map(Number);const hr=new Date(y,mo-1,d).toLocaleDateString("id-ID",{weekday:"long"});tgl=`${hr[0].toUpperCase()+hr.slice(1)}, ${String(d).padStart(2,"0")}/${String(mo).padStart(2,"0")}/${y}`}
+ const uu=u=>({BH:"Bh",SET:"Set",M:"M",U:"Unit","-":""}[u]??u);
+ const lines=rows.map((r,i)=>`${i+1}. ${r.m.nm} = ${fmt(qOf(r))} ${uu(r.m.u)}`.trim());
+ ta.value=rows.length?`Rencana Pengebonan Material ULP Anyer\n${tgl}\n\n${lines.join("\n")}`:"Belum ada material yang dipilih.";
+ $("pwa").href="https://wa.me/?text="+encodeURIComponent(ta.value);
+}
+function renderPlan(){
+ const a=document.activeElement;
+ if(a&&a.classList&&a.classList.contains("uq")){planDirty=true;buildMsg();return}
+ const rows=planList(),ed=me.l===1;
+ $("pf").className="pill"+(pOnly?" on":"");
+ $("pnote").textContent=ed?"Kolom usulan dapat Anda ubah.":"Usulan diatur oleh Kepala Gudang.";
+ $("pb").innerHTML=rows.length?rows.map(r=>{const no=r.m.no,q=qOf(r),ov=usul[no]!=null;
+  return`<tr class="r-${r.k}"><td><input type="checkbox" class="ps" data-p="${no}" ${unsel.has(no)?"":"checked"}></td><td>${no}</td><td>${esc(r.m.nm)}</td><td class="n">${fmt(r.s)}</td><td class="n">${fmt(r.mn)}</td><td class="n">${ed?`<input type="number" min="0" step="any" class="uq" data-u="${no}" value="${q}">${ov?`<button class="ib" data-r="${no}" title="Kembalikan ke usulan otomatis">${I("reset")}</button>`:""}`:`<b>${fmt(q)}</b>`}</td><td>${esc(r.m.u)}</td><td>${badge(r.k)}</td></tr>`}).join(""):'<tr><td colspan="8" class="empty">Semua stok aman. Tidak ada rencana pengambilan.</td></tr>';
+ buildMsg();
+}
 
 /* ---------- penyimpanan: Supabase (GitHub Pages) / db Claude / lokal ---------- */
 function supa(sb){return{kind:"supabase",
@@ -317,18 +432,11 @@ function renderDash(){
  const S=stockMap(),q=$("q").value.trim().toLowerCase(),fc=$("fc").value;
  const rows=MAT.map(m=>{const s=S[m.no],mn=minOf(m);return{m,s,mn,k:status(s,mn)}});
  const cnt=k=>rows.filter(r=>r.k===k).length;
- $("stats").innerHTML=`<div class="st s1"><b>${rows.length}</b><span>Jenis material</span></div><div class="st s2"><b>${cnt("aman")}</b><span>Stok aman</span></div><div class="st s3"><b>${cnt("tipis")}</b><span>Stok menipis</span></div><div class="st s4"><b>${cnt("habis")}</b><span>Stok habis</span></div>`;
+ setNum("n1",rows.length);setNum("n2",cnt("aman"));setNum("n3",cnt("tipis"));setNum("n4",cnt("habis"));
  $("sf").innerHTML=[["","Semua"],["habis","Habis"],["tipis","Menipis"],["aman","Aman"]].map(o=>`<button class="pill ${st===o[0]?"on":""}" data-s="${o[0]}">${o[1]}</button>`).join("");
- const f=rows.filter(r=>(!st||r.k===st)&&(!fc||r.m.c===fc)&&(!q||r.m.nm.toLowerCase().includes(q)||r.m.no.includes(q)));
- const ed=me&&me.l<=2;
- $("tb").innerHTML=f.length?f.map(r=>`<tr><td>${r.m.no}</td><td>${esc(r.m.nm)}</td><td>${crit(r.m.c)}</td><td class="n"><b>${fmt(r.s)}</b></td><td>${esc(r.m.u)}</td><td class="n">${fmt(r.mn)}</td><td>${badge(r.k)}</td><td>${ed?`<button class="btn s" style="padding:4px 10px;font-size:12px" data-m="${r.m.no}">Min.</button>`:""}</td></tr>`).join(""):'<tr><td colspan="8" class="empty">Tidak ada material yang cocok.</td></tr>';
-}
-function renderPlan(){
- const S=stockMap();
- const rows=MAT.map(m=>{const s=S[m.no],mn=minOf(m);return{m,s,mn,k:status(s,mn)}}).filter(r=>r.k!=="aman"&&(!pOnly||r.m.c==="F"));
- rows.sort((a,b)=>(a.k==="habis"?0:1)-(b.k==="habis"?0:1)||a.s/a.mn-b.s/b.mn);
- $("pf").className="pill"+(pOnly?" on":"");
- $("pb").innerHTML=rows.length?rows.map(r=>`<tr><td>${r.m.no}</td><td>${esc(r.m.nm)}</td><td class="n">${fmt(r.s)}</td><td class="n">${fmt(r.mn)}</td><td class="n"><b>${fmt(Math.max(r.mn*2-r.s,r.mn))}</b></td><td>${esc(r.m.u)}</td><td>${badge(r.k)}</td></tr>`).join(""):'<tr><td colspan="7" class="empty">Semua stok aman. Tidak ada rencana pengambilan.</td></tr>';
+ const f=rows.filter(r=>(!st||r.k===st)&&(!fc||critOf(r.m)===fc)&&(!q||r.m.nm.toLowerCase().includes(q)||r.m.no.includes(q)));
+ lastRows=f;const ed=me&&me.l<=2;
+ $("tb").innerHTML=f.length?f.map(r=>`<tr class="r-${r.k}"><td>${r.m.no}</td><td>${esc(r.m.nm)}</td><td>${crit(critOf(r.m))}</td><td class="n"><b>${fmt(r.s)}</b><div class="bar"><i class="${r.k}" style="width:${Math.max(r.s>0?6:0,Math.min(100,r.s/(r.mn*2||1)*100))}%"></i></div></td><td>${esc(r.m.u)}</td><td class="n">${fmt(r.mn)}</td><td>${badge(r.k)}</td><td>${ed?`<button class="btn s ibtn" data-m="${r.m.no}" title="Atur kriteria dan batas minimum" aria-label="Atur">${I("sliders")}</button>`:""}</td></tr>`).join(""):'<tr><td colspan="8" class="empty">Tidak ada material yang cocok.</td></tr>';
 }
 function renderHist(){
  const f=[["","Semua"],["in","Masuk"],["out","Keluar"]];if(me.l===1)f.push(["adj","Penyesuaian"]);
@@ -346,7 +454,7 @@ function itemsTable(o){
 function renderOpn(){
  if(!me||me.l>2)return;
  const list=opn.slice().sort((a,b)=>b.ts-a.ts),pend=list.filter(o=>o.status==="pending");
- $("nopn").textContent=me.l===1?`Persetujuan Stok${pend.length?` (${pend.length})`:""}`:"Opname Harian";
+ $("nopn").innerHTML=I("clip")+(me.l===1?`Persetujuan Stok${pend.length?` <span class="cnt">${pend.length}</span>`:""}`:"Opname Harian");
  if(me.l===2){
   const mine=list.filter(o=>o.by===me.id);
   $("omine").innerHTML=mine.length?`<div class="tw"><table><tbody>${mine.map(o=>`<tr><td>${esc(o.date)}</td><td>${ni(o)} item · ${nd(o)} selisih</td><td>${ob(o.status)}</td></tr>`).join("")}</tbody></table></div>`:'<div class="empty">Belum ada pengajuan.</div>';
@@ -361,7 +469,7 @@ function buildOpn(){
 }
 function dfo(no,S){const i=document.querySelector(`.oi[data-i="${no}"]`),c=document.querySelector(`[data-df="${no}"]`);c.innerHTML=i.value===""?"–":dfx(rd(parseFloat(i.value)-S[no]))}
 function syncOpn(){const S=stockMap();document.querySelectorAll("[data-sys]").forEach(td=>td.textContent=fmt(S[td.dataset.sys]));document.querySelectorAll(".oi").forEach(i=>dfo(i.dataset.i,S))}
-const refresh=()=>{if(!me)return;renderDash();renderPlan();renderHist();renderOpn();if(me.l===2)syncOpn();hint()};
+const refresh=()=>{if(!me)return;renderHero();renderDash();renderPlan();renderHist();renderOpn();if(me.l===2)syncOpn();hint()};
 function hint(){const m=pick();$("fh").textContent=m?`Stok saat ini: ${fmt(stockMap()[m.no])} ${m.u} · batas minimum ${fmt(minOf(m))}`:"Pilih material dari daftar."}
 function pick(){const v=$("fm").value.trim();const no=v.split(/\s+/)[0];return BYNO[no]||MAT.find(m=>(m.no+" — "+m.nm)===v)||null}
 const err=t=>{$("ban").innerHTML=t?`<div class="ban">${t}</div>`:""};
@@ -370,7 +478,7 @@ const err=t=>{$("ban").innerHTML=t?`<div class="ban">${t}</div>`:""};
 function show(t){["dash","plan","form","hist","opn"].forEach(x=>$("v-"+x).hidden=x!==t);document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t))}
 function enter(u,id,instant){
  me={id,...u};try{sessionStorage.setItem("gu",id)}catch(e){}
- $("who").textContent=`${u.n} · ${id}`;
+ $("av").textContent=u.n.split(" ").map(w=>w[0]).slice(0,2).join("");$("wn").textContent=u.n;$("wi").textContent=id;if(!$("pd").value)$("pd").value=new Date().toLocaleDateString("sv-SE");
  $("ft").innerHTML=(u.l<=2?'<option value="in">Material masuk (menambah stok)</option>':"")+'<option value="out">Material keluar (mengurangi stok)</option>';
  $("mlist").innerHTML=MAT.map(m=>`<option value="${m.no} — ${esc(m.nm)}"></option>`).join("");
  $("nopn").hidden=u.l>2;$("opn-pic").hidden=u.l!==2;$("opn-kep").hidden=u.l!==1;
@@ -387,7 +495,7 @@ $("go").onclick=()=>{
 };
 $("pw").onkeydown=$("uid").onkeydown=e=>{if(e.key==="Enter")$("go").click()};
 $("out").onclick=()=>{me=null;try{sessionStorage.removeItem("gu")}catch(e){}$("app").hidden=true;$("app").classList.remove("fi");$("login").hidden=false;$("pw").value="";$("lerr").innerHTML=""};
-$("nav").onclick=e=>{const t=e.target.dataset.t;if(t)show(t)};
+$("nav").onclick=e=>{const b=e.target.closest("[data-t]");if(b)show(b.dataset.t)};
 $("q").oninput=$("fc").onchange=renderDash;
 $("sf").onclick=e=>{if(e.target.dataset.s!==undefined){st=e.target.dataset.s;renderDash()}};
 $("hf").onclick=e=>{if(e.target.dataset.h!==undefined){hType=e.target.dataset.h;renderHist()}};
@@ -414,13 +522,6 @@ $("hb").onclick=async e=>{
  if(!await ask("Hapus transaksi ini? Stok akan dihitung ulang.","Hapus"))return;
  try{await store.del("trx",id)}catch(x){err("Gagal menghapus transaksi.")}
 };
-$("tb").onclick=async e=>{
- const no=e.target.dataset.m;if(!no)return;const m=BYNO[no];
- const v=await ask(`Batas minimum stok untuk ${esc(m.nm)} (${esc(m.u)})`,"Simpan",minOf(m));
- if(v==null)return;const n=parseFloat(v);if(!(n>=0))return;
- try{await store.set("minimum",no,{min:n})}catch(x){err("Gagal menyimpan batas minimum.")}
-};
-
 /* ---------- opname harian ---------- */
 $("ob").oninput=e=>{if(e.target.dataset.i)dfo(e.target.dataset.i,stockMap())};
 $("oq").oninput=()=>{const q=$("oq").value.trim().toLowerCase();document.querySelectorAll("#ob tr").forEach(tr=>tr.hidden=!!q&&!tr.dataset.s.includes(q))};
@@ -464,12 +565,89 @@ function ask(text,ok,val){return new Promise(res=>{
  if($("mi"))$("mi").focus();
 })}
 
+/* ---------- kriteria & batas minimum ---------- */
+function askSet(m){return new Promise(res=>{
+ const l1=me.l===1;
+ $("modal").innerHTML=`<div class="ov"><div class="card"><h2>${esc(m.nm)}</h2><div class="fg"><label>Kriteria${l1?"":' <span class="hint">(hanya Kepala Gudang)</span>'}<select id="mk"${l1?"":" disabled"}><option value="F">Fast Moving</option><option value="S">Slow Moving</option></select></label><label>Batas minimum stok (${esc(m.u)})<input id="mi" type="number" min="0" step="any" value="${minOf(m)}"></label><p class="hint" style="margin:0">Jika batas minimum tidak diubah, nilai bawaan mengikuti kriteria.</p></div><div class="rw"><button class="btn s" id="mc">Batal</button><button class="btn" id="mo">Simpan</button></div></div></div>`;
+ $("mk").value=critOf(m);
+ const close=v=>{$("modal").innerHTML="";res(v)};
+ $("mc").onclick=()=>close(null);
+ $("mo").onclick=()=>close({c:$("mk").value,min:parseFloat($("mi").value)});
+})}
+$("tb").onclick=async e=>{
+ const bt=e.target.closest("[data-m]"),no=bt&&bt.dataset.m;if(!no)return;const m=BYNO[no];
+ const r=await askSet(m);if(!r)return;
+ const oldMin=minOf(m),oldC=critOf(m);
+ try{
+  if(me.l===1&&r.c!==oldC)await store.set("kriteria",no,{c:r.c});
+  if(r.min>=0&&r.min!==oldMin)await store.set("minimum",no,{min:r.min});
+ }catch(x){err("Gagal menyimpan pengaturan material.")}
+};
+
+/* ---------- ekspor dashboard ---------- */
+const sLbl={aman:"Aman",tipis:"Menipis",habis:"Habis"},EH=["Nomor","Material","Kriteria","Stok","Satuan","Minimum","Status"];
+const lblC=c=>c==="F"?"Fast Moving":"Slow Moving";
+function dl(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+function loadJS(src){return new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+async function doExport(kind){
+ const R=lastRows.map(r=>[r.m.no,r.m.nm,lblC(critOf(r.m)),r.s,r.m.u,r.mn,sLbl[r.k]]);
+ if(!R.length){err("Tidak ada data untuk diekspor. Ubah filter terlebih dahulu.");return}
+ err("");
+ const now=new Date(),fn="stok-material-ULP-Anyer-"+now.toLocaleDateString("sv-SE");
+ try{
+  if(kind==="csv"){
+   const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+   dl(new Blob(["\ufeff"+[EH,...R].map(r=>r.map(q).join(";")).join("\r\n")],{type:"text/csv;charset=utf-8"}),fn+".csv");
+  }else if(kind==="xlsx"){
+   await loadJS("https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js");
+   const ws=XLSX.utils.aoa_to_sheet([EH,...R]);
+   ws["!cols"]=[{wch:10},{wch:50},{wch:13},{wch:9},{wch:8},{wch:9},{wch:10}];
+   const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Stok Material");XLSX.writeFile(wb,fn+".xlsx");
+  }else{
+   await loadJS("https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js");
+   await loadJS("https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js");
+   const d=new window.jspdf.jsPDF({orientation:"landscape",unit:"pt",format:"a4"});
+   d.setFontSize(14);d.text("Stok Material Gudang PLN ULP Anyer",40,40);
+   d.setFontSize(9);d.text(now.toLocaleString("id-ID",{dateStyle:"long",timeStyle:"short"})+" · "+R.length+" material",40,56);
+   d.autoTable({head:[EH],body:R.map(r=>[r[0],r[1],r[2],fmt(r[3]),r[4],fmt(r[5]),r[6]]),startY:68,styles:{fontSize:8,cellPadding:3},headStyles:{fillColor:[37,99,235]},columnStyles:{3:{halign:"right"},5:{halign:"right"}}});
+   d.save(fn+".pdf");
+  }
+ }catch(e){err("Ekspor gagal. Periksa koneksi internet lalu coba lagi.")}
+}
+$("exb").onclick=e=>{e.stopPropagation();$("exl").hidden=!$("exl").hidden};
+$("exl").onclick=e=>{const k=e.target.dataset.x;if(k){$("exl").hidden=true;doExport(k)}};
+document.addEventListener("click",()=>{$("exl").hidden=true});
+
+/* ---------- rencana pengambilan: aksi ---------- */
+$("pb").onchange=async e=>{
+ const t=e.target;
+ if(t.classList.contains("ps")){t.checked?unsel.delete(t.dataset.p):unsel.add(t.dataset.p);buildMsg();return}
+ if(t.classList.contains("uq")&&me.l===1){
+  const v=parseFloat(t.value);
+  if(!(v>=0)){planDirty=true;return}
+  try{await store.set("usulan",t.dataset.u,{q:rd(v)})}catch(x){err("Gagal menyimpan usulan. Pastikan SQL pembaruan sudah dijalankan.")}
+ }
+};
+$("pb").onclick=async e=>{const b=e.target.closest("[data-r]");if(!b||me.l!==1)return;try{await store.del("usulan",b.dataset.r)}catch(x){err("Gagal mengembalikan usulan.")}};
+$("pb").addEventListener("focusout",()=>{if(planDirty)setTimeout(()=>{planDirty=false;renderPlan()},0)});
+$("pd").onchange=buildMsg;
+$("pm").oninput=()=>{$("pwa").href="https://wa.me/?text="+encodeURIComponent($("pm").value)};
+$("pcp").onclick=async()=>{
+ const ta=$("pm");let ok=false;
+ try{await navigator.clipboard.writeText(ta.value);ok=true}catch(e){try{ta.select();ok=document.execCommand("copy")}catch(x){}}
+ toast(ok?"Teks disalin. Tinggal tempel di WhatsApp.":"Gagal menyalin. Blok teks lalu salin manual.");
+};
+$("hero").onclick=e=>{if(e.target.closest("[data-go]"))show("plan")};
+$("qk").onclick=e=>{const u=e.target.dataset.u;if(u){$("uid").value=u;$("pw").focus()}};
+
 /* ---------- mulai ---------- */
 (async()=>{
  await initStore();
  const er=()=>{$("dot").style.background="#ffb4ba"};
  store.sub("trx",d=>{trx=d;refresh()},er);
  store.sub("minimum",d=>{mins={};d.forEach(x=>mins[x.id]=x.min);refresh()},er);
+ store.sub("usulan",d=>{usul={};d.forEach(x=>usul[x.id]=x.q);refresh()},er);
+ store.sub("kriteria",d=>{crits={};d.forEach(x=>crits[x.id]=x.c);refresh()},er);
  store.sub("opname",d=>{opn=d;refresh()},er);
  if(store.kind==="local"){err("Mode lokal: data belum tersinkron antar pengguna. Isi konfigurasi Supabase (lihat PANDUAN.md) atau buka lewat tautan Claude.");$("dot").style.background="#ffd27d"}
  try{const g=sessionStorage.getItem("gu");if(g&&USERS[g])enter(USERS[g],g,true)}catch(e){}
