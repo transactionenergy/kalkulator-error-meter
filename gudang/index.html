@@ -126,6 +126,7 @@ input,select,textarea{font-size:16px;padding:8px 10px}
 .sub button{border:0;background:none;color:var(--mu);padding:8px 14px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}.sub button.on{background:var(--g);color:#fff}
 .cnt2{background:var(--pr);color:#fff;border-radius:99px;font-size:11px;padding:0 7px;margin-left:4px}.sub .on .cnt2{background:#fff;color:var(--pr)}
 .btn:disabled{opacity:.55;cursor:default;transform:none;box-shadow:none}
+#addm{margin-left:auto}.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 </style>
 </head>
 <body>
@@ -169,7 +170,7 @@ input,select,textarea{font-size:16px;padding:8px 10px}
     <div class="st s4"><div class="si"><svg class="i"><use href="#i-xc"/></svg></div><div><b id="n4">0</b><span>Stok habis</span></div></div>
    </div>
    <div class="card">
-    <div class="ch"><h2><span class="hi"><svg class="i"><use href="#i-box"/></svg></span>Stok Material</h2><div class="mn"><button class="btn s" id="exb"><svg class="i"><use href="#i-down"/></svg>Ekspor</button><div class="lst" id="exl" hidden><button data-x="pdf">PDF</button><button data-x="xlsx">Excel (.xlsx)</button><button data-x="csv">CSV</button></div></div></div>
+    <div class="ch"><h2><span class="hi"><svg class="i"><use href="#i-box"/></svg></span>Stok Material</h2><button class="btn" id="addm" hidden><svg class="i"><use href="#i-plus"/></svg>Tambah Material</button><div class="mn"><button class="btn s" id="exb"><svg class="i"><use href="#i-down"/></svg>Ekspor</button><div class="lst" id="exl" hidden><button data-x="pdf">PDF</button><button data-x="xlsx">Excel (.xlsx)</button><button data-x="csv">CSV</button></div></div></div>
     <div class="tools"><input id="q" placeholder="Cari nomor atau nama material…">
      <select id="fc"><option value="">Semua kriteria</option><option value="F">Fast Moving</option><option value="S">Slow Moving</option></select></div>
     <div class="tools" id="sf"></div>
@@ -359,9 +360,9 @@ const fmt=n=>(+n).toLocaleString("id-ID",{maximumFractionDigits:2});
 const rd=n=>Math.round(n*1e4)/1e4;
 let store=null,me=null,trx=[],mins={},crits={},usul={},rcn=[],rLast="",rOpen=new Set(),touched=false,savedSig="",selState=new Map(),pSt=new Set(["habis","tipis"]),pCr=new Set(["F"]),pq="",planDirty=false,lastRows=[],opn=[],st="",pOnly=true,hType="",busy=false;
 
-const critOf=m=>crits[m.no]||m.c;
+const critOf=m=>m.custom?m.c:(crits[m.no]||m.c);
 const defMin=m=>critOf(m)==="F"?(m.u==="M"?500:50):(m.u==="M"?50:2);
-const minOf=m=>mins[m.no]!=null?+mins[m.no]:defMin(m);
+const minOf=m=>m.custom&&m.min!=null?+m.min:mins[m.no]!=null?+mins[m.no]:m.min!=null?+m.min:defMin(m);
 function stockMap(){const s={};MAT.forEach(m=>s[m.no]=m.b);trx.forEach(t=>{if(s[t.no]!=null)s[t.no]=rd(s[t.no]+(t.type==="out"?-t.qty:+t.qty))});return s}
 const status=(s,min)=>s<=0?"habis":s<=min?"tipis":"aman";
 const lbl={aman:"Aman",tipis:"Menipis",habis:"Habis"};
@@ -434,8 +435,23 @@ function updSave(){
 function renderRcn(){
  const L=rcn.slice().sort((a,b)=>b.ts-a.ts);
  $("rcnt").textContent=L.length||"";
- const html=L.length?L.map(p=>`<details class="oc" data-id="${esc(p.id)}" ${rOpen.has(p.id)?"open":""}><summary><b>${esc(fdate(p.tgl)||"-")}</b> · ${(p.items||[]).length} material · disimpan ${dtm(p.ts)} oleh ${esc(p.role||p.by||"")}</summary><div class="tw"><table><thead><tr><th>No</th><th>Material</th><th class="n">Stok saat itu</th><th class="n">Usulan ambil</th><th>Sat.</th></tr></thead><tbody>${(p.items||[]).map((i,n)=>`<tr><td>${n+1}</td><td>${esc(i.nm)}</td><td class="n">${fmt(i.s)}</td><td class="n"><b>${fmt(i.q)}</b></td><td>${esc(i.u)}</td></tr>`).join("")}</tbody></table></div><div class="tools" style="margin:12px 0 0"><button class="btn s" data-cp="${esc(p.id)}">${I("copy")}Salin teks</button><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(p.teks||"")}">${I("send")}WhatsApp</a>${me.l===1?`<button class="btn d" data-del="${esc(p.id)}">Hapus</button>`:""}</div></details>`).join(""):'<div class="empty">Belum ada rencana yang disimpan.</div>';
+ const html=L.length?L.map(p=>`<details class="oc" data-id="${esc(p.id)}" ${rOpen.has(p.id)?"open":""}><summary><b>${esc(fdate(p.tgl)||"-")}</b> · ${(p.items||[]).length} material · disimpan ${dtm(p.ts)} oleh ${esc(p.role||p.by||"")}</summary><div class="tw"><table><thead><tr><th>#</th><th>Nomor</th><th>Material</th><th class="n">Stok saat itu</th><th class="n">Usulan ambil</th><th>Sat.</th></tr></thead><tbody>${(p.items||[]).map((i,n)=>`<tr><td>${n+1}</td><td>${esc(i.no||"")}</td><td>${esc(i.nm)}</td><td class="n">${fmt(i.s)}</td><td class="n"><b>${fmt(i.q)}</b></td><td>${esc(i.u)}</td></tr>`).join("")}</tbody></table></div><div class="tools" style="margin:12px 0 0"><button class="btn s" data-cp="${esc(p.id)}">${I("copy")}Salin teks</button><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(p.teks||"")}">${I("send")}WhatsApp</a>${me.l===1?`<button class="btn d" data-del="${esc(p.id)}">Hapus</button>`:""}</div></details>`).join(""):'<div class="empty">Belum ada rencana yang disimpan.</div>';
  if(html===rLast)return;rLast=html;$("rhist").innerHTML=html;
+}
+
+/* ---------- material baru ---------- */
+let cust=[],customNos=new Set(),lastCust="";
+const buildList=()=>{$("mlist").innerHTML=MAT.map(m=>`<option value="${m.no} — ${esc(m.nm)}"></option>`).join("")};
+function rebuildOpn(){
+ const v={};document.querySelectorAll(".oi").forEach(i=>{if(i.value!=="")v[i.dataset.i]=i.value});
+ buildOpn();document.querySelectorAll(".oi").forEach(i=>{if(v[i.dataset.i]!==undefined)i.value=v[i.dataset.i]});syncOpn();
+}
+function applyCustom(){
+ for(let i=MAT.length-1;i>=0;i--)if(customNos.has(MAT[i].no))MAT.splice(i,1);
+ customNos.forEach(n=>delete BYNO[n]);customNos=new Set();
+ cust.slice().sort((a,b)=>(a.ts||0)-(b.ts||0)).forEach(x=>{if(BYNO[x.id])return;const m={no:x.id,nm:x.nm,u:x.u,b:+x.b||0,c:x.c==="F"?"F":"S",min:x.min,custom:true};MAT.push(m);BYNO[m.no]=m;customNos.add(m.no)});
+ const sig=[...customNos].join();
+ if(sig!==lastCust){lastCust=sig;if(me){buildList();if(me.l===2)rebuildOpn()}}
 }
 
 /* ---------- penyimpanan: Supabase (GitHub Pages) / db Claude / lokal ---------- */
@@ -523,7 +539,7 @@ function enter(u,id,instant){
  $("av").textContent=u.n.split(" ").map(w=>w[0]).slice(0,2).join("");$("wn").textContent=u.n;$("wi").textContent=id;if(!$("pd").value)$("pd").value=new Date().toLocaleDateString("sv-SE");
  $("ft").innerHTML=(u.l<=2?'<option value="in">Material masuk (menambah stok)</option>':"")+'<option value="out">Material keluar (mengurangi stok)</option>';
  $("mlist").innerHTML=MAT.map(m=>`<option value="${m.no} — ${esc(m.nm)}"></option>`).join("");
- $("nopn").hidden=u.l>2;$("opn-pic").hidden=u.l!==2;$("opn-kep").hidden=u.l!==1;
+ $("nopn").hidden=u.l>2;$("addm").hidden=u.l!==1;$("opn-pic").hidden=u.l!==2;$("opn-kep").hidden=u.l!==1;
  if(u.l===2)buildOpn();
  show("dash");refresh();
  $("app").hidden=false;
@@ -592,7 +608,7 @@ $("opend").onclick=async e=>{
   await store.set("opname",id,{...doc,status:ap?"approved":"rejected",apBy:me.id,apTs:Date.now()});
   if(ap){
    const S=stockMap(),ts=Date.now(),adj=[];
-   for(const[no,v]of Object.entries(o.items)){const d=rd(v.cnt-S[no]);if(d!==0)adj.push({no,type:"adj",qty:d,by:me.id,role:me.n,ts,note:"Opname "+o.date,opn:id})}
+   for(const[no,v]of Object.entries(o.items)){if(S[no]===undefined)continue;const d=rd(v.cnt-S[no]);if(d!==0)adj.push({no,type:"adj",qty:d,by:me.id,role:me.n,ts,note:"Opname "+o.date,opn:id})}
    if(adj.length)await store.addMany("trx",adj);
   }
  }catch(x){err("Gagal memproses pengajuan. Muat ulang halaman lalu periksa statusnya.")}
@@ -617,7 +633,13 @@ function askSet(m){return new Promise(res=>{
 })}
 $("tb").onclick=async e=>{
  const bt=e.target.closest("[data-m]"),no=bt&&bt.dataset.m;if(!no)return;const m=BYNO[no];
+ if(m.custom&&me.l===1){openEditMat(m);return}
  const r=await askSet(m);if(!r)return;
+ if(m.custom){
+  const x=cust.find(q=>q.id===no);
+  if(x&&r.min>=0&&r.min!==minOf(m)){try{const doc={...x,min:rd(r.min)};delete doc.id;await store.set("material",no,doc);x.min=rd(r.min);applyCustom();refresh()}catch(e){err("Gagal menyimpan batas minimum.")}}
+  return;
+ }
  const oldMin=minOf(m),oldC=critOf(m);
  try{
   if(me.l===1&&r.c!==oldC)await store.set("kriteria",no,{c:r.c});
@@ -722,6 +744,84 @@ $("rhist").onclick=async e=>{
 };
 addEventListener("beforeunload",e=>{if(me&&me.l===1&&touched&&curSig()!==savedSig){e.preventDefault();e.returnValue=""}});
 
+/* ---------- tambah material baru ---------- */
+function openAddMat(){
+ $("modal").innerHTML=`<div class="ov"><div class="card"><h2><span class="hi">${I("plus")}</span>Tambah Material Baru</h2><div class="fg">
+  <label>Nomor Material<input id="an" placeholder="mis. 3250099" autocomplete="off"></label>
+  <label>Nama Material<input id="am" placeholder="mis. MCB 1P 63A" autocomplete="off"></label>
+  <div class="g2"><label>Stok saat ini<input id="as" type="number" min="0" step="any" inputmode="decimal" value="0"></label><label>Stok minimum<input id="ai" type="number" min="0" step="any" inputmode="decimal" placeholder="mis. 50"></label></div>
+  <div class="g2"><label>Satuan<input id="au" list="ulst" placeholder="BH" autocomplete="off"></label><label>Kriteria<select id="ac"><option value="F">Fast Moving</option><option value="S">Slow Moving</option></select></label></div>
+  <datalist id="ulst"><option value="BH"><option value="SET"><option value="M"><option value="U"></datalist>
+  <div id="ae"></div></div><div class="rw"><button class="btn s" id="ax">Batal</button><button class="btn" id="ak">Simpan Material</button></div></div></div>`;
+ const close=()=>{$("modal").innerHTML=""};
+ const er=t=>{$("ae").innerHTML=`<div class="msg er">${t}</div>`};
+ $("ax").onclick=close;
+ $("ak").onclick=async()=>{
+  const no=$("an").value.trim(),nm=$("am").value.trim().replace(/\s+/g," "),u=$("au").value.trim().toUpperCase(),b=parseFloat($("as").value),mn=parseFloat($("ai").value),c=$("ac").value;
+  if(!/^[A-Za-z0-9._-]+$/.test(no))return er("Nomor material wajib diisi (huruf, angka, titik, strip, atau garis bawah, tanpa spasi).");
+  if(BYNO[no])return er("Nomor material sudah terdaftar: "+esc(BYNO[no].nm));
+  if(!nm)return er("Nama material wajib diisi.");
+  if(!(b>=0))return er("Stok saat ini harus angka 0 atau lebih.");
+  if(!(mn>=0))return er("Stok minimum harus angka 0 atau lebih.");
+  if(!u)return er("Satuan wajib diisi.");
+  $("ak").disabled=true;
+  const doc={nm,u,b:rd(b),min:rd(mn),c,ts:Date.now(),by:me.id};
+  try{
+   await store.set("material",no,doc);
+   cust=cust.filter(x=>x.id!==no).concat({id:no,...doc});applyCustom();close();refresh();
+   toast("Material baru ditambahkan: "+nm);
+  }catch(x){$("ak").disabled=false;const m=(x&&x.message)||String(x);er("Gagal menyimpan: "+esc(m)+(/row-level|policy|permission/i.test(m)?" — jalankan supabase-update-material.sql di Supabase.":""))}
+ };
+ $("an").focus();
+}
+$("addm").onclick=()=>{if(me&&me.l===1)openAddMat()};
+
+/* ---------- edit & hapus material baru ---------- */
+function openEditMat(m){
+ const cur=stockMap()[m.no];
+ $("modal").innerHTML=`<div class="ov"><div class="card"><h2><span class="hi">${I("sliders")}</span>Edit Material</h2><div class="fg">
+  <label>Nomor Material<input value="${esc(m.no)}" disabled></label>
+  <label>Nama Material<input id="an" value="${esc(m.nm)}" autocomplete="off"></label>
+  <div class="g2"><label>Stok awal<input id="as" type="number" min="0" step="any" inputmode="decimal" value="${m.b}"></label><label>Stok minimum<input id="ai" type="number" min="0" step="any" inputmode="decimal" value="${minOf(m)}"></label></div>
+  <p class="hint" style="margin:-6px 0 0">Stok saat ini: <b>${fmt(cur)}</b> ${esc(m.u)}. Mengubah stok awal menggeser stok saat ini dengan selisih yang sama. Untuk koreksi setelah ada transaksi, sebaiknya pakai Opname Harian.</p>
+  <div class="g2"><label>Satuan<input id="au" list="ulst" value="${esc(m.u)}" autocomplete="off"></label><label>Kriteria<select id="ac"><option value="F">Fast Moving</option><option value="S">Slow Moving</option></select></label></div>
+  <datalist id="ulst"><option value="BH"><option value="SET"><option value="M"><option value="U"></datalist>
+  <div id="ae"></div></div>
+  <div class="rw" style="justify-content:space-between"><button class="btn d" id="ad">Hapus</button><div style="display:flex;gap:8px"><button class="btn s" id="ax">Batal</button><button class="btn" id="ak">Simpan</button></div></div></div></div>`;
+ $("ac").value=m.c;
+ const close=()=>{$("modal").innerHTML=""};
+ const er=t=>{$("ae").innerHTML=`<div class="msg er">${t}</div>`};
+ const why=x=>{const t=(x&&x.message)||String(x);return esc(t)+(/row-level|policy|permission/i.test(t)?" — jalankan supabase-update-material.sql di Supabase.":"")};
+ $("ax").onclick=close;
+ $("ak").onclick=async()=>{
+  const nm=$("an").value.trim().replace(/\s+/g," "),u=$("au").value.trim().toUpperCase(),b=parseFloat($("as").value),mn=parseFloat($("ai").value),c=$("ac").value;
+  if(!nm)return er("Nama material wajib diisi.");
+  if(!(b>=0))return er("Stok awal harus angka 0 atau lebih.");
+  if(!(mn>=0))return er("Stok minimum harus angka 0 atau lebih.");
+  if(!u)return er("Satuan wajib diisi.");
+  const x=cust.find(q=>q.id===m.no)||{};
+  const doc={nm,u,b:rd(b),min:rd(mn),c,ts:x.ts||Date.now(),by:x.by||me.id,upd:Date.now(),updBy:me.id};
+  $("ak").disabled=true;
+  try{
+   await store.set("material",m.no,doc);
+   cust=cust.filter(q=>q.id!==m.no).concat({id:m.no,...doc});applyCustom();close();refresh();
+   toast("Material diperbarui: "+nm);
+  }catch(e){$("ak").disabled=false;er("Gagal menyimpan: "+why(e))}
+ };
+ $("ad").onclick=async()=>{
+  const n=trx.filter(t=>t.no===m.no).length;
+  const ok=await ask(`Hapus material ${esc(m.nm)}?`+(n?` Material ini punya ${n} transaksi di riwayat. Transaksi itu tetap tersimpan tetapi tidak lagi dihitung.`:"")+" Tindakan ini tidak bisa dibatalkan.","Hapus");
+  if(!ok){openEditMat(m);return}
+  try{
+   await store.del("material",m.no);
+   try{await store.del("minimum",m.no)}catch(e){}
+   try{await store.del("kriteria",m.no)}catch(e){}
+   cust=cust.filter(q=>q.id!==m.no);selState.delete(m.no);delete usul[m.no];applyCustom();refresh();
+   toast("Material dihapus: "+m.nm);
+  }catch(e){openEditMat(m);$("ae").innerHTML=`<div class="msg er">Gagal menghapus: ${why(e)}</div>`}
+ };
+}
+
 /* ---------- mulai ---------- */
 (async()=>{
  await initStore();
@@ -729,6 +829,7 @@ addEventListener("beforeunload",e=>{if(me&&me.l===1&&touched&&curSig()!==savedSi
  store.sub("trx",d=>{trx=d;refresh()},er);
  store.sub("minimum",d=>{mins={};d.forEach(x=>mins[x.id]=x.min);refresh()},er);
  store.sub("rencana",d=>{rcn=d;refresh()},er);
+ store.sub("material",d=>{cust=d;applyCustom();refresh()},er);
  store.sub("kriteria",d=>{crits={};d.forEach(x=>crits[x.id]=x.c);refresh()},er);
  store.sub("opname",d=>{opn=d;refresh()},er);
  if(store.kind==="local"){err("Mode lokal: data belum tersinkron antar pengguna. Isi konfigurasi Supabase (lihat PANDUAN.md) atau buka lewat tautan Claude.");$("dot").style.background="#ffd27d"}
