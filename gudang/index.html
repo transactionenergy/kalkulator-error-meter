@@ -2,8 +2,8 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>Logistik Gudang PLN ULP Anyer</title>
-<meta name="claude:search" content="Aplikasi web logistik untuk memantau stok material gudang PLN ULP Anyer secara real time: dashboard stok menipis, input material masuk dan keluar sesuai peran pengguna, riwayat transaksi, dan rencana pengambilan material ke Gudang UP3 Banten Utara. Tampilan biru, mirip aplikasi inventori atau stock monitoring.">
+<title>LOGISTRIK · Logistik Gudang Kelistrikan</title>
+<meta name="claude:search" content="LOGISTRIK adalah aplikasi web logistik gudang kelistrikan untuk memantau stok material secara real time: dashboard stok menipis, input material masuk dan keluar dengan rekap, rencana pengambilan material, opname stok harian dengan persetujuan, dan riwayat transaksi. Tampilan biru, mirip aplikasi inventori atau stock monitoring.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -127,28 +127,37 @@ input,select,textarea{font-size:16px;padding:8px 10px}
 .cnt2{background:var(--pr);color:#fff;border-radius:99px;font-size:11px;padding:0 7px;margin-left:4px}.sub .on .cnt2{background:#fff;color:var(--pr)}
 .btn:disabled{opacity:.55;cursor:default;transform:none;box-shadow:none}
 #addm{margin-left:auto}.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.so{border:0;background:none;padding:4px 2px 4px 6px;cursor:pointer;color:var(--mu);opacity:.5;vertical-align:middle;line-height:1}
+.so::before{content:"";display:inline-block;border-left:4px solid transparent;border-right:4px solid transparent;border-top:6px solid currentColor}
+.so:hover{opacity:1}.so.on{color:var(--pr);opacity:1}.so.a::before{border-top:0;border-bottom:6px solid currentColor}
+.rs{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin:0 0 10px;flex-wrap:wrap}
+.rg{width:150px}.rng{width:100%;accent-color:var(--pr);padding:0;border:0;background:none;display:block}
+.rt{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mu);margin-top:-2px}.rt span.on{color:var(--pr);font-weight:800}
+.pg{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}.pg>div{display:flex;gap:8px;align-items:center}
+.eye{position:absolute;right:6px;border:0;background:none;color:var(--mu);cursor:pointer;padding:8px;display:grid;place-items:center}
+#pw{padding-right:42px}.msg.in{background:var(--pl);color:var(--pr)}
+.hd h1,.lh h2{letter-spacing:.12em}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol><symbol id="i-truck" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol><symbol id="i-clip" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol><symbol id="i-xc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol><symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></symbol><symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol><symbol id="i-reset" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol><symbol id="i-truck" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol><symbol id="i-clip" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol><symbol id="i-xc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol><symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></symbol><symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol><symbol id="i-reset" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol></svg>
 <div id="login">
  <div class="bl b1"></div><div class="bl b2"></div><div class="bl b3"></div>
  <div class="lc">
-  <div class="lh"><div class="lg big"><svg class="i"><use href="#i-zap"/></svg></div><h2>Logistik Gudang</h2><p>PLN ULP Anyer · pemantauan stok material real time</p></div>
-  <div class="fg">
-   <label>User ID<div class="if"><svg class="i"><use href="#i-user"/></svg><input id="uid" list="ulist" autocomplete="username" placeholder="56130.PICGUDANG"></div></label>
-   <label>Password<div class="if"><svg class="i"><use href="#i-lock"/></svg><input id="pw" type="password" autocomplete="current-password" placeholder="Password"></div></label>
-   <button class="btn big" id="go">Masuk</button>
+  <div class="lh"><div class="lg big"><svg class="i"><use href="#i-zap"/></svg></div><h2>LOGISTRIK</h2><p>Logistik Gudang Kelistrikan</p></div>
+  <form class="fg" id="lf">
+   <label>User ID<div class="if"><svg class="i"><use href="#i-user"/></svg><input id="uid" autocomplete="username" placeholder="User ID" autocapitalize="characters" spellcheck="false"></div></label>
+   <label>Password<div class="if"><svg class="i"><use href="#i-lock"/></svg><input id="pw" type="password" autocomplete="current-password" placeholder="Password"><button type="button" class="eye" id="eye" aria-label="Tampilkan password"><svg class="i"><use href="#i-eye"/></svg></button></div></label>
+   <button class="btn big" id="go" type="submit">Masuk</button>
    <div id="lerr"></div>
-  </div>
-  <div class="qk"><span>Masuk cepat sebagai</span><div id="qk"><button data-u="56130.KEPALAGUDANG">Kepala Gudang</button><button data-u="56130.PICGUDANG">PIC Gudang</button><button data-u="56130.YANBUNG">Penyambungan</button><button data-u="56130.PERIODIK">Pemeliharaan Meter</button></div></div>
-  <datalist id="ulist"><option value="56130.KEPALAGUDANG"><option value="56130.PICGUDANG"><option value="56130.YANBUNG"><option value="56130.PERIODIK"></datalist>
+  </form>
+  <p class="hint" style="text-align:center;margin:16px 0 0">Sesi login berlaku 3 jam.</p>
  </div>
 </div>
 
 <div id="app" hidden>
  <div class="hd"><div class="wrap">
-  <div class="br"><div class="lg"><svg class="i"><use href="#i-zap"/></svg></div><div><h1>Logistik Gudang</h1><small>PLN ULP Anyer · real time</small></div></div>
+  <div class="br"><div class="lg"><svg class="i"><use href="#i-zap"/></svg></div><div><h1>LOGISTRIK</h1><small>Logistik Gudang Kelistrikan</small></div></div>
   <div class="us"><span class="lv"><span class="live" id="dot"></span>Live</span><div class="av" id="av"></div><div class="un"><b id="wn"></b><small id="wi"></small></div><button class="ib2" id="out" title="Keluar"><svg class="i"><use href="#i-out"/></svg></button></div>
  </div></div>
  <main class="wrap">
@@ -174,7 +183,9 @@ input,select,textarea{font-size:16px;padding:8px 10px}
     <div class="tools"><input id="q" placeholder="Cari nomor atau nama material…">
      <select id="fc"><option value="">Semua kriteria</option><option value="F">Fast Moving</option><option value="S">Slow Moving</option></select></div>
     <div class="tools" id="sf"></div>
-    <div class="tw"><table><thead><tr><th>Nomor</th><th>Material</th><th>Kriteria</th><th class="n">Stok</th><th>Sat.</th><th class="n">Min.</th><th>Status</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+    <div class="rs"><span class="hint">Baris per halaman</span><div class="rg"><input type="range" class="rng" data-rng min="0" max="3" step="1" value="1" aria-label="Jumlah baris per halaman"><div class="rt"><span>25</span><span>50</span><span>100</span><span>200</span></div></div></div>
+    <div class="tw"><table data-sk="dash"><thead><tr><th>Nomor</th><th>Material</th><th>Kriteria</th><th class="n">Stok</th><th>Sat.</th><th class="n">Min.</th><th>Status</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+    <div id="dpg"></div>
    </div>
   </section>
 
@@ -187,14 +198,15 @@ input,select,textarea{font-size:16px;padding:8px 10px}
     <div class="tools"><input id="pq" placeholder="Cari nomor atau nama material…"></div>
     <div class="tools" id="pst"></div>
     <div class="tools" id="pcr"></div>
-    <div class="hint" id="pshow" style="margin:0 0 8px"></div>
-    <div class="tw"><table><thead><tr><th><input type="checkbox" id="pall" title="Pilih semua yang tampil"></th><th>Nomor</th><th>Material</th><th>Kriteria</th><th class="n">Stok</th><th class="n">Min.</th><th class="n">Usulan ambil</th><th>Sat.</th><th>Status</th></tr></thead><tbody id="pb"></tbody></table></div>
+    <div class="rs" style="justify-content:space-between"><div class="hint" id="pshow"></div><div class="rs" style="margin:0"><span class="hint">Baris per halaman</span><div class="rg"><input type="range" class="rng" data-rng min="0" max="3" step="1" value="1" aria-label="Jumlah baris per halaman"><div class="rt"><span>25</span><span>50</span><span>100</span><span>200</span></div></div></div></div>
+    <div class="tw"><table data-sk="plan"><thead><tr><th><input type="checkbox" id="pall" title="Pilih semua hasil filter"></th><th>Nomor</th><th>Material</th><th>Kriteria</th><th class="n">Stok</th><th class="n">Min.</th><th class="n">Usulan ambil</th><th>Sat.</th><th>Status</th></tr></thead><tbody id="pb"></tbody></table></div>
+    <div id="ppg"></div>
     <div class="sv"><div><b id="pcount2"></b><div class="hint" id="pdirty"></div></div><button class="btn" id="psv">Simpan Rencana</button></div>
    </div>
    <div class="card">
     <div class="ch"><h2><span class="hi"><svg class="i"><use href="#i-send"/></svg></span>Pesan WhatsApp</h2><input type="date" id="pd"></div>
     <textarea id="pm" class="wab"></textarea>
-    <div class="tools" style="margin:0"><button class="btn" id="pcp"><svg class="i"><use href="#i-copy"/></svg>Salin teks</button><a class="btn wa" id="pwa" target="_blank" rel="noopener"><svg class="i"><use href="#i-send"/></svg>Kirim lewat WhatsApp</a></div>
+    <div class="tools" style="margin:0"><button class="btn" id="pcp"><svg class="i"><use href="#i-copy"/></svg>Salin teks</button></div>
     <p class="hint" style="margin:12px 0 0"><b id="pcount"></b> Teks bisa diedit sebelum disalin. Material yang dicentang dengan jumlah lebih dari 0 ikut disertakan, termasuk yang sedang tidak tampil di filter.</p>
    </div>
   </div>
@@ -211,10 +223,17 @@ input,select,textarea{font-size:16px;padding:8px 10px}
      <label>Material<input id="fm" list="mlist" placeholder="Ketik nomor atau nama material…" autocomplete="off"><span class="hint" id="fh">Pilih material dari daftar.</span></label>
      <label>Jumlah<input id="fq" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
      <label>Keterangan (opsional)<input id="fn" placeholder="mis. No. BA / SPPM / lokasi pekerjaan"></label>
-     <button class="btn" id="fs">Simpan Transaksi</button>
+     <button class="btn" id="fs"><svg class="i"><use href="#i-plus"/></svg>Tambah ke Rekap</button>
      <div id="fr"></div>
     </div>
     <datalist id="mlist"></datalist>
+   </div>
+  
+   <div class="card" id="rekap">
+    <div class="ch"><h2><span class="hi"><svg class="i"><use href="#i-clip"/></svg></span>Rekap Input</h2><span class="hint" id="rcount"></span></div>
+    <div class="tw"><table data-sk="rekap"><thead><tr><th>#</th><th>Jenis</th><th>Nomor</th><th>Material</th><th class="n">Jumlah</th><th>Keterangan</th><th></th></tr></thead><tbody id="rb"></tbody></table></div>
+    <div id="rmsg"></div>
+    <div class="sv"><div><b id="rsum"></b><div class="hint">Periksa kembali data di atas. Transaksi baru masuk database setelah tombol <b>Simpan Transaksi</b> diklik.</div></div><div style="display:flex;gap:8px"><button class="btn s" id="rclr">Kosongkan</button><button class="btn" id="rsv"><svg class="i"><use href="#i-shield"/></svg>Simpan Transaksi</button></div></div>
    </div>
   </section>
 
@@ -222,7 +241,7 @@ input,select,textarea{font-size:16px;padding:8px 10px}
    <div class="card">
     <h2><span class="hi"><svg class="i"><use href="#i-clock"/></svg></span>Riwayat Transaksi</h2>
     <div class="tools" id="hf"></div>
-    <div class="tw"><table><thead><tr><th>Waktu</th><th>Jenis</th><th>Material</th><th class="n">Jumlah</th><th>Petugas</th><th>Keterangan</th><th></th></tr></thead><tbody id="hb"></tbody></table></div>
+    <div class="tw"><table data-sk="hist"><thead><tr><th>Waktu</th><th>Jenis</th><th>Material</th><th class="n">Jumlah</th><th>Petugas</th><th>Keterangan</th><th></th></tr></thead><tbody id="hb"></tbody></table></div>
    </div>
   </section>
 
@@ -233,7 +252,7 @@ input,select,textarea{font-size:16px;padding:8px 10px}
      <p class="hint" style="margin-top:-6px">Isi jumlah stok fisik material yang dicek hari ini. Material yang dikosongkan tidak diajukan. Hasil baru berlaku setelah disetujui Kepala Gudang.</p>
      <div class="tools"><input id="oq" placeholder="Cari material…"><button class="btn" id="os">Kirim untuk Persetujuan</button></div>
      <div id="om"></div>
-     <div class="tw" style="max-height:60vh;overflow:auto"><table><thead><tr><th>Nomor</th><th>Material</th><th class="n">Stok sistem</th><th>Stok fisik</th><th class="n">Selisih</th><th>Sat.</th></tr></thead><tbody id="ob"></tbody></table></div>
+     <div class="tw" style="max-height:60vh;overflow:auto"><table data-sk="opn"><thead><tr><th>Nomor</th><th>Material</th><th class="n">Stok sistem</th><th>Stok fisik</th><th class="n">Selisih</th><th>Sat.</th></tr></thead><tbody id="ob"></tbody></table></div>
     </div>
     <div class="card"><h2><span class="hi"><svg class="i"><use href="#i-clip"/></svg></span>Pengajuan Saya</h2><div id="omine"></div></div>
    </div>
@@ -351,7 +370,6 @@ const RAW=`4120538|BOX APP PL (Pengukuran Langsung)|SET|0|F
 const MAT=RAW.split("\n").map(l=>{const p=l.split("|");return{no:p[0],nm:p[1],u:p[2],b:+p[3],c:p[4]}});
 const BYNO=Object.fromEntries(MAT.map(m=>[m.no,m]));
 const USERS={"56130.KEPALAGUDANG":{n:"Kepala Gudang",l:1},"56130.PICGUDANG":{n:"PIC Gudang",l:2},"56130.YANBUNG":{n:"Admin Gudang Penyambungan",l:3},"56130.PERIODIK":{n:"Admin Gudang Pemeliharaan Meter",l:3}};
-const PASS="123456";
 /* Untuk GitHub Pages: isi dengan Project URL dan anon key dari Supabase (lihat PANDUAN.md). Kosong = pakai penyimpanan bawaan Claude. */
 const CFG=window.GUDANG_CFG||{url:"",key:""};
 const $=id=>document.getElementById(id);
@@ -405,7 +423,6 @@ function buildMsg(){
  const uu=u=>({BH:"Bh",SET:"Set",M:"M",U:"Unit","-":""}[u]??u);
  const lines=rows.map((r,i)=>`${i+1}. ${r.m.nm} = ${fmt(qOf(r))} ${uu(r.m.u)}`.trim());
  ta.value=rows.length?`Rencana Pengebonan Material ULP Anyer\n${tgl}\n\n${lines.join("\n")}`:"Belum ada material yang dipilih.";
- $("pwa").href="https://wa.me/?text="+encodeURIComponent(ta.value);
 }
 function renderPlan(){
  const a=document.activeElement;
@@ -413,12 +430,16 @@ function renderPlan(){
  $("pst").innerHTML='<span class="hint">Status</span>'+chips(pSt,"fs",[["habis","Habis"],["tipis","Menipis"],["aman","Aman"]]);
  $("pcr").innerHTML='<span class="hint">Kriteria</span>'+chips(pCr,"fc",[["F","Fast Moving"],["S","Slow Moving"]]);
  if(a&&a.classList&&a.classList.contains("uq")){planDirty=true;buildMsg();return}
- const rows=planList(),ed=me.l===1;
+ const all=sortRows(planList(),"plan",PK),ed=me.l===1;
+ const sg=[pq,[...pSt],[...pCr],JSON.stringify(SORT.plan||0),PGS[pgI]].join("|");if(sg!==pSig){pSig=sg;pPage=1}
+ const pg=pageOf(all.length,pPage);pPage=pg.page;
+ const rows=all.slice((pPage-1)*pg.N,pPage*pg.N);
  $("pnote").textContent=ed?"Kolom usulan dapat Anda ubah.":"Usulan diatur oleh Kepala Gudang.";
- $("pshow").textContent=`Menampilkan ${rows.length} dari ${MAT.length} material`;
+ $("pshow").textContent=`${all.length} material sesuai filter, dari total ${MAT.length}`;
  $("pb").innerHTML=rows.length?rows.map(r=>{const no=r.m.no,q=qOf(r),ov=usul[no]!=null;
   return`<tr class="r-${r.k}"><td><input type="checkbox" class="ps" data-p="${no}" ${isSel(r)?"checked":""}></td><td>${no}</td><td>${esc(r.m.nm)}</td><td>${crit(critOf(r.m))}</td><td class="n">${fmt(r.s)}</td><td class="n">${fmt(r.mn)}</td><td class="n">${ed?`<input type="number" min="0" step="any" class="uq" data-u="${no}" value="${q}">${ov?`<button class="ib" data-r="${no}" title="Kembalikan ke usulan otomatis">${I("reset")}</button>`:""}`:`<b>${fmt(q)}</b>`}</td><td>${esc(r.m.u)}</td><td>${badge(r.k)}</td></tr>`}).join(""):'<tr><td colspan="9" class="empty">Tidak ada material yang cocok dengan filter.</td></tr>';
- $("pall").checked=rows.length>0&&rows.every(isSel);
+ $("pall").checked=all.length>0&&all.every(isSel);
+ $("ppg").innerHTML=pagerHtml("plan",all.length,pg);
  buildMsg();
 }
 
@@ -435,7 +456,7 @@ function updSave(){
 function renderRcn(){
  const L=rcn.slice().sort((a,b)=>b.ts-a.ts);
  $("rcnt").textContent=L.length||"";
- const html=L.length?L.map(p=>`<details class="oc" data-id="${esc(p.id)}" ${rOpen.has(p.id)?"open":""}><summary><b>${esc(fdate(p.tgl)||"-")}</b> · ${(p.items||[]).length} material · disimpan ${dtm(p.ts)} oleh ${esc(p.role||p.by||"")}</summary><div class="tw"><table><thead><tr><th>#</th><th>Nomor</th><th>Material</th><th class="n">Stok saat itu</th><th class="n">Usulan ambil</th><th>Sat.</th></tr></thead><tbody>${(p.items||[]).map((i,n)=>`<tr><td>${n+1}</td><td>${esc(i.no||"")}</td><td>${esc(i.nm)}</td><td class="n">${fmt(i.s)}</td><td class="n"><b>${fmt(i.q)}</b></td><td>${esc(i.u)}</td></tr>`).join("")}</tbody></table></div><div class="tools" style="margin:12px 0 0"><button class="btn s" data-cp="${esc(p.id)}">${I("copy")}Salin teks</button><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(p.teks||"")}">${I("send")}WhatsApp</a>${me.l===1?`<button class="btn d" data-del="${esc(p.id)}">Hapus</button>`:""}</div></details>`).join(""):'<div class="empty">Belum ada rencana yang disimpan.</div>';
+ const html=L.length?L.map(p=>`<details class="oc" data-id="${esc(p.id)}" ${rOpen.has(p.id)?"open":""}><summary><b>${esc(fdate(p.tgl)||"-")}</b> · ${(p.items||[]).length} material · disimpan ${dtm(p.ts)} oleh ${esc(p.role||p.by||"")}</summary><div class="tw"><table data-sk="rc-${esc(p.id)}"><thead><tr><th>#</th><th>Nomor</th><th>Material</th><th class="n">Stok saat itu</th><th class="n">Usulan ambil</th><th>Sat.</th></tr></thead><tbody>${(p.items||[]).map((i,n)=>`<tr><td>${n+1}</td><td>${esc(i.no||"")}</td><td>${esc(i.nm)}</td><td class="n">${fmt(i.s)}</td><td class="n"><b>${fmt(i.q)}</b></td><td>${esc(i.u)}</td></tr>`).join("")}</tbody></table></div><div class="tools" style="margin:12px 0 0"><button class="btn s" data-cp="${esc(p.id)}">${I("copy")}Salin teks</button>${me.l===1?`<button class="btn d" data-del="${esc(p.id)}">Hapus</button>`:""}</div></details>`).join(""):'<div class="empty">Belum ada rencana yang disimpan.</div>';
  if(html===rLast)return;rLast=html;$("rhist").innerHTML=html;
 }
 
@@ -485,6 +506,18 @@ async function initStore(){
  store=localStore();
 }
 
+/* ---------- urutkan & halaman ---------- */
+const SORT={},PGS=[25,50,100,200];let pgI=1,dPage=1,pPage=1,dSig="",pSig="",skn=0;
+try{const i=PGS.indexOf(parseInt(localStorage.getItem("lg_rows")));if(i>=0)pgI=i}catch(e){}
+const cmp=(a,b)=>(typeof a==="number"&&typeof b==="number")?a-b:String(a).localeCompare(String(b),"id",{numeric:true});
+const ordSt={habis:0,tipis:1,aman:2};
+const DK=[r=>r.m.no,r=>r.m.nm,r=>critOf(r.m),r=>r.s,r=>r.m.u,r=>r.mn,r=>ordSt[r.k]];
+const PK=[r=>isSel(r)?0:1,r=>r.m.no,r=>r.m.nm,r=>critOf(r.m),r=>r.s,r=>r.mn,r=>qOf(r),r=>r.m.u,r=>ordSt[r.k]];
+function sortRows(rows,key,K){const s=SORT[key],f=s&&K[s.c];return f?rows.slice().sort((a,b)=>s.d*cmp(f(a),f(b))):rows}
+function pageOf(total,page){const N=PGS[pgI],pages=Math.max(1,Math.ceil(total/N));return{N,pages,page:Math.min(Math.max(page,1),pages)}}
+function pagerHtml(key,total,p){const a=total?(p.page-1)*p.N+1:0,b=Math.min(total,p.page*p.N);return`<div class="pg"><span class="hint">Menampilkan ${a}–${b} dari ${total} material</span><div><button class="btn s" data-pg="${key}" data-d="-1" ${p.page<=1?"disabled":""}>‹ Sebelumnya</button><span class="hint">Hal. ${p.page}/${p.pages}</span><button class="btn s" data-pg="${key}" data-d="1" ${p.page>=p.pages?"disabled":""}>Berikutnya ›</button></div></div>`}
+function syncRng(){document.querySelectorAll("[data-rng]").forEach(i=>i.value=pgI);document.querySelectorAll(".rt").forEach(r=>[...r.children].forEach((s,i)=>s.classList.toggle("on",i===pgI)))}
+
 /* ---------- render ---------- */
 function renderDash(){
  const S=stockMap(),q=$("q").value.trim().toLowerCase(),fc=$("fc").value;
@@ -492,22 +525,27 @@ function renderDash(){
  const cnt=k=>rows.filter(r=>r.k===k).length;
  setNum("n1",rows.length);setNum("n2",cnt("aman"));setNum("n3",cnt("tipis"));setNum("n4",cnt("habis"));
  $("sf").innerHTML=[["","Semua"],["habis","Habis"],["tipis","Menipis"],["aman","Aman"]].map(o=>`<button class="pill ${st===o[0]?"on":""}" data-s="${o[0]}">${o[1]}</button>`).join("");
- const f=rows.filter(r=>(!st||r.k===st)&&(!fc||critOf(r.m)===fc)&&(!q||r.m.nm.toLowerCase().includes(q)||r.m.no.includes(q)));
+ const f0=rows.filter(r=>(!st||r.k===st)&&(!fc||critOf(r.m)===fc)&&(!q||r.m.nm.toLowerCase().includes(q)||r.m.no.includes(q)));
+ const f=sortRows(f0,"dash",DK);
  lastRows=f;const ed=me&&me.l<=2;
- $("tb").innerHTML=f.length?f.map(r=>`<tr class="r-${r.k}"><td>${r.m.no}</td><td>${esc(r.m.nm)}</td><td>${crit(critOf(r.m))}</td><td class="n"><b>${fmt(r.s)}</b><div class="bar"><i class="${r.k}" style="width:${Math.max(r.s>0?6:0,Math.min(100,r.s/(r.mn*2||1)*100))}%"></i></div></td><td>${esc(r.m.u)}</td><td class="n">${fmt(r.mn)}</td><td>${badge(r.k)}</td><td>${ed?`<button class="btn s ibtn" data-m="${r.m.no}" title="Atur kriteria dan batas minimum" aria-label="Atur">${I("sliders")}</button>`:""}</td></tr>`).join(""):'<tr><td colspan="8" class="empty">Tidak ada material yang cocok.</td></tr>';
+ const sg=[q,fc,st,JSON.stringify(SORT.dash||0),PGS[pgI]].join("|");if(sg!==dSig){dSig=sg;dPage=1}
+ const pg=pageOf(f.length,dPage);dPage=pg.page;
+ const vis=f.slice((dPage-1)*pg.N,dPage*pg.N);
+ $("tb").innerHTML=vis.length?vis.map(r=>`<tr class="r-${r.k}"><td>${r.m.no}</td><td>${esc(r.m.nm)}</td><td>${crit(critOf(r.m))}</td><td class="n"><b>${fmt(r.s)}</b><div class="bar"><i class="${r.k}" style="width:${Math.max(r.s>0?6:0,Math.min(100,r.s/(r.mn*2||1)*100))}%"></i></div></td><td>${esc(r.m.u)}</td><td class="n">${fmt(r.mn)}</td><td>${badge(r.k)}</td><td>${ed?`<button class="btn s ibtn" data-m="${r.m.no}" title="Atur kriteria dan batas minimum" aria-label="Atur">${I("sliders")}</button>`:""}</td></tr>`).join(""):'<tr><td colspan="8" class="empty">Tidak ada material yang cocok.</td></tr>';
+ $("dpg").innerHTML=pagerHtml("dash",f.length,pg);
 }
 function renderHist(){
  const f=[["","Semua"],["in","Masuk"],["out","Keluar"]];if(me.l===1)f.push(["adj","Penyesuaian"]);
  if(hType==="adj"&&me.l!==1)hType="";
  $("hf").innerHTML=f.map(o=>`<button class="pill ${hType===o[0]?"on":""}" data-h="${o[0]}">${o[1]}</button>`).join("");
  const L=trx.filter(t=>(!hType||t.type===hType)&&(t.type!=="adj"||me.l===1)).sort((a,b)=>b.ts-a.ts).slice(0,200);
- $("hb").innerHTML=L.length?L.map(t=>{const m=BYNO[t.no];const q=t.type==="adj"?(t.qty>0?"+":"")+fmt(t.qty):fmt(t.qty);return`<tr><td style="white-space:nowrap">${dtm(t.ts)}</td><td><span class="bd ${tc[t.type]||"fm"}">${tl[t.type]||esc(t.type)}</span></td><td>${esc(m?m.nm:t.no)}</td><td class="n"><b>${q}</b> ${esc(m?m.u:"")}</td><td>${esc(t.role||t.by||"")}</td><td>${esc(t.note||"")}</td><td>${me.l===1&&t.type!=="adj"?`<button class="btn d" data-d="${esc(t.id)}">Hapus</button>`:""}</td></tr>`}).join(""):'<tr><td colspan="7" class="empty">Belum ada transaksi.</td></tr>';
+ $("hb").innerHTML=L.length?L.map(t=>{const m=BYNO[t.no];const q=t.type==="adj"?(t.qty>0?"+":"")+fmt(t.qty):fmt(t.qty);return`<tr><td style="white-space:nowrap" data-v="${t.ts}">${dtm(t.ts)}</td><td><span class="bd ${tc[t.type]||"fm"}">${tl[t.type]||esc(t.type)}</span></td><td>${esc(m?m.nm:t.no)}</td><td class="n"><b>${q}</b> ${esc(m?m.u:"")}</td><td>${esc(t.role||t.by||"")}</td><td>${esc(t.note||"")}</td><td>${me.l===1&&t.type!=="adj"?`<button class="btn d" data-d="${esc(t.id)}">Hapus</button>`:""}</td></tr>`}).join(""):'<tr><td colspan="7" class="empty">Belum ada transaksi.</td></tr>';
 }
 const nd=o=>Object.values(o.items||{}).filter(v=>rd(v.cnt-v.sys)!==0).length;
 const ni=o=>Object.keys(o.items||{}).length;
 function itemsTable(o){
  const rows=Object.entries(o.items||{}).map(([no,v])=>{const m=BYNO[no]||{nm:no,u:""};return`<tr><td>${esc(no)}</td><td>${esc(m.nm)}</td><td class="n">${fmt(v.sys)}</td><td class="n"><b>${fmt(v.cnt)}</b></td><td class="n">${dfx(rd(v.cnt-v.sys))}</td><td>${esc(m.u)}</td></tr>`}).join("");
- return`<div class="tw"><table><thead><tr><th>Nomor</th><th>Material</th><th class="n">Stok Awal</th><th class="n">Usulan PIC</th><th class="n">Selisih</th><th>Sat.</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+ return`<div class="tw"><table data-sk="oi-${esc(o.id)}"><thead><tr><th>Nomor</th><th>Material</th><th class="n">Stok Awal</th><th class="n">Usulan PIC</th><th class="n">Selisih</th><th>Sat.</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 function renderOpn(){
  if(!me||me.l>2)return;
@@ -534,25 +572,57 @@ const err=t=>{$("ban").innerHTML=t?`<div class="ban">${t}</div>`:""};
 
 /* ---------- login & navigasi ---------- */
 function show(t){["dash","plan","form","hist","opn"].forEach(x=>$("v-"+x).hidden=x!==t);document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t))}
-function enter(u,id,instant){
- me={id,...u};try{sessionStorage.setItem("gu",id)}catch(e){}
- $("av").textContent=u.n.split(" ").map(w=>w[0]).slice(0,2).join("");$("wn").textContent=u.n;$("wi").textContent=id;if(!$("pd").value)$("pd").value=new Date().toLocaleDateString("sv-SE");
+function enter(u,id,instant,exp){
+ me={id,...u};sess={id,exp:exp||Date.now()+SESS_MS};
+ $("av").textContent=u.n.split(" ").map(w=>w[0]).slice(0,2).join("");$("wn").textContent=u.n;$("wi").textContent=id+" · sesi s.d. "+new Date(sess.exp).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"});if(!$("pd").value)$("pd").value=new Date().toLocaleDateString("sv-SE");
  $("ft").innerHTML=(u.l<=2?'<option value="in">Material masuk (menambah stok)</option>':"")+'<option value="out">Material keluar (mengurangi stok)</option>';
  $("mlist").innerHTML=MAT.map(m=>`<option value="${m.no} — ${esc(m.nm)}"></option>`).join("");
  $("nopn").hidden=u.l>2;$("addm").hidden=u.l!==1;$("opn-pic").hidden=u.l!==2;$("opn-kep").hidden=u.l!==1;
  if(u.l===2)buildOpn();
- show("dash");refresh();
+ renderStage();show("dash");refresh();
  $("app").hidden=false;
  if(instant){$("login").hidden=true}
  else{$("app").classList.add("fi");$("login").classList.add("fo");setTimeout(()=>{$("login").hidden=true;$("login").classList.remove("fo")},520)}
 }
-$("go").onclick=()=>{
- const id=$("uid").value.trim().toUpperCase(),u=USERS[id];
- if(!u||$("pw").value!==PASS){$("lerr").innerHTML='<div class="msg er">User ID atau password salah.</div>';return}
- $("lerr").innerHTML="";enter(u,id);
+/* ---------- login & sesi (berlaku 3 jam, dibagi antar tab) ---------- */
+const SESS_KEY="logistrik_sesi",SESS_MS=3*60*60*1000,SALT="logistrik-v1";
+const HASH={"56130.KEPALAGUDANG": "c8e4347a5b870c56222080d6c03af90b4c74bbf317f0859933cf13eb67b31fb7", "56130.PICGUDANG": "ef78d42c60ffd33e8728b9aa236bbf27683ef25e3ec60544e32412826d77c900", "56130.YANBUNG": "e2518dd978c5891c346207936395452ec09d16aff42ce1d37b841eb3178e0859", "56130.PERIODIK": "02e190da729c16e75c078e6ff7bfe4bab8a253dedc860431851f050611a1bc92"};
+let sess=null,memSess=null,fails=0,lockUntil=0;
+const sRead=()=>{try{const v=localStorage.getItem(SESS_KEY);return v?JSON.parse(v):null}catch(e){return memSess}};
+const sWrite=o=>{memSess=o;try{localStorage.setItem(SESS_KEY,JSON.stringify(o))}catch(e){}};
+const sDrop=()=>{memSess=null;try{localStorage.removeItem(SESS_KEY)}catch(e){}};
+const sValid=o=>o&&USERS[o.id]&&o.exp>Date.now()?o:null;
+const note=(t,c)=>{$("lerr").innerHTML=t?`<div class="msg ${c||"er"}">${t}</div>`:""};
+async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function logout(msg,remote){
+ me=null;sess=null;if(!remote)sDrop();
+ stage=[];touched=false;$("modal").innerHTML="";
+ $("app").hidden=true;$("app").classList.remove("fi");$("login").classList.remove("fo");$("login").hidden=false;$("pw").value="";
+ note(msg,"in");
+}
+$("lf").onsubmit=async e=>{
+ e.preventDefault();
+ const now=Date.now();
+ if(now<lockUntil)return note(`Terlalu banyak percobaan. Coba lagi dalam ${Math.ceil((lockUntil-now)/1000)} detik.`);
+ const id=$("uid").value.trim().toUpperCase(),pw=$("pw").value;
+ if(!id||!pw)return note("Isi User ID dan password.");
+ let ok=false;
+ try{ok=!!USERS[id]&&(await sha(`${SALT}:${id}:${pw}`))===HASH[id]}catch(x){return note("Browser ini tidak mendukung login aman. Gunakan browser versi terbaru.")}
+ if(!ok){fails++;if(fails>=5){fails=0;lockUntil=Date.now()+60000;return note("Terlalu banyak percobaan. Coba lagi dalam 60 detik.")}return note(`User ID atau password salah. ${5-fails} percobaan tersisa.`)}
+ fails=0;note("");
+ const exp=Date.now()+SESS_MS;sWrite({id,exp});enter(USERS[id],id,false,exp);
 };
-$("pw").onkeydown=$("uid").onkeydown=e=>{if(e.key==="Enter")$("go").click()};
-$("out").onclick=()=>{me=null;try{sessionStorage.removeItem("gu")}catch(e){}$("app").hidden=true;$("app").classList.remove("fi");$("login").hidden=false;$("pw").value="";$("lerr").innerHTML=""};
+$("eye").onclick=()=>{const p=$("pw"),sh=p.type==="password";p.type=sh?"text":"password";$("eye").setAttribute("aria-label",sh?"Sembunyikan password":"Tampilkan password")};
+$("out").onclick=()=>logout("Anda telah keluar.");
+const chk=()=>{if(me&&sess&&Date.now()>=sess.exp)logout("Sesi Anda telah berakhir (3 jam). Silakan masuk kembali.")};
+setInterval(chk,15000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});
+addEventListener("storage",e=>{
+ if(e.key!==SESS_KEY)return;
+ let o=null;try{o=sValid(e.newValue?JSON.parse(e.newValue):null)}catch(x){}
+ if(!o&&me)logout("Anda telah keluar dari tab lain.",true);
+ else if(o&&!me)enter(USERS[o.id],o.id,true,o.exp);
+});
 $("nav").onclick=e=>{const b=e.target.closest("[data-t]");if(b)show(b.dataset.t)};
 $("q").oninput=$("fc").onchange=renderDash;
 $("sf").onclick=e=>{if(e.target.dataset.s!==undefined){st=e.target.dataset.s;renderDash()}};
@@ -560,20 +630,51 @@ $("hf").onclick=e=>{if(e.target.dataset.h!==undefined){hType=e.target.dataset.h;
 $("fm").oninput=hint;
 
 /* ---------- transaksi ---------- */
-$("fs").onclick=async()=>{
+/* ---------- input material: rekap lalu simpan ---------- */
+let stage=[];
+function renderStage(){
+ const n=stage.length;
+ $("rcount").textContent=n?`${n} item`:"";
+ $("rb").innerHTML=n?stage.map((x,i)=>{const m=BYNO[x.no];return`<tr><td>${i+1}</td><td><span class="bd ${x.type}">${tl[x.type]}</span></td><td>${esc(x.no)}</td><td>${esc(m?m.nm:x.no)}</td><td class="n"><b>${fmt(x.qty)}</b> ${esc(m?m.u:"")}</td><td>${esc(x.note||"")}</td><td><button class="btn d ibtn" data-x="${i}" title="Hapus dari rekap" aria-label="Hapus">${I("xc")}</button></td></tr>`}).join(""):'<tr><td colspan="7" class="empty">Belum ada data yang diinput. Isi formulir di atas lalu klik Tambah ke Rekap.</td></tr>';
+ const tin=stage.filter(x=>x.type==="in").length;
+ $("rsum").textContent=n?`${tin} masuk · ${n-tin} keluar`:"Rekap masih kosong.";
+ $("rsv").disabled=!n||busy;$("rclr").disabled=!n;
+}
+function validateStage(){
+ const run=stockMap();
+ for(const x of stage){
+  if(run[x.no]===undefined)return`Material ${esc(x.no)} tidak ditemukan.`;
+  if(x.type==="out"&&x.qty>run[x.no])return`Stok tidak cukup untuk ${esc(BYNO[x.no].nm)}: tersedia ${fmt(run[x.no])} ${esc(BYNO[x.no].u)}, diminta ${fmt(x.qty)}.`;
+  run[x.no]=rd(run[x.no]+(x.type==="out"?-x.qty:x.qty));
+ }
+ return null;
+}
+$("fs").onclick=()=>{
  const r=$("fr"),m=pick(),type=$("ft").value,qty=parseFloat($("fq").value);
  const say=(c,t)=>r.innerHTML=`<div class="msg ${c}">${t}</div>`;
  if(!m)return say("er","Pilih material dari daftar yang tersedia.");
  if(!(qty>0))return say("er","Jumlah harus lebih dari 0.");
  if(me.l>2&&type!=="out")return say("er","Role Anda hanya dapat menginput material keluar.");
- const s=stockMap()[m.no];
- if(type==="out"&&qty>s)return say("er",`Stok tidak cukup. Stok ${esc(m.nm)} saat ini ${fmt(s)} ${esc(m.u)}.`);
- try{
-  await store.add("trx",{no:m.no,type,qty,by:me.id,role:me.n,ts:Date.now(),note:$("fn").value.trim()});
-  say("ok",`Tersimpan: ${type==="in"?"masuk":"keluar"} ${fmt(qty)} ${esc(m.u)} · ${esc(m.nm)}`);
-  $("fq").value="";$("fn").value="";$("fm").value="";hint();
- }catch(e){say("er","Gagal menyimpan: "+esc((e&&e.message)||"periksa koneksi atau izin akses database")+".")}
+ const s=stockMap()[m.no],pend=stage.filter(x=>x.no===m.no).reduce((a,x)=>a+(x.type==="in"?x.qty:-x.qty),0);
+ if(type==="out"&&qty>rd(s+pend))return say("er",`Stok tidak cukup. Stok ${esc(m.nm)} saat ini ${fmt(s)} ${esc(m.u)}${pend?` (setelah rekap: ${fmt(rd(s+pend))})`:""}.`);
+ stage.push({no:m.no,type,qty:rd(qty),note:$("fn").value.trim()});
+ say("ok",`Ditambahkan ke rekap: ${type==="in"?"masuk":"keluar"} ${fmt(qty)} ${esc(m.u)} · ${esc(m.nm)}`);
+ $("fq").value="";$("fn").value="";$("fm").value="";hint();renderStage();
 };
+$("rb").onclick=e=>{const b=e.target.closest("[data-x]");if(!b)return;stage.splice(+b.dataset.x,1);$("rmsg").innerHTML="";renderStage()};
+$("rclr").onclick=()=>{stage=[];$("rmsg").innerHTML="";renderStage()};
+$("rsv").onclick=async()=>{
+ if(busy||!stage.length)return;
+ const bad=validateStage();if(bad){$("rmsg").innerHTML=`<div class="msg er">${bad}</div>`;return}
+ busy=true;renderStage();
+ const ts=Date.now(),n=stage.length;
+ try{
+  await store.addMany("trx",stage.map((x,i)=>({no:x.no,type:x.type,qty:x.qty,by:me.id,role:me.n,ts:ts+i,note:x.note})));
+  stage=[];$("rmsg").innerHTML=`<div class="msg ok">Tersimpan: ${n} transaksi.</div>`;toast(`${n} transaksi tersimpan.`);
+ }catch(e){$("rmsg").innerHTML=`<div class="msg er">Gagal menyimpan: ${esc((e&&e.message)||"periksa koneksi atau izin akses database")}.</div>`}
+ busy=false;renderStage();
+};
+
 $("hb").onclick=async e=>{
  const id=e.target.dataset.d;if(!id||!me||me.l!==1)return;
  if(!await ask("Hapus transaksi ini? Stok akan dihitung ulang.","Hapus"))return;
@@ -703,14 +804,12 @@ $("pb").onclick=e=>{
 };
 $("pb").addEventListener("focusout",()=>{if(planDirty)setTimeout(()=>{planDirty=false;renderPlan()},0)});
 $("pd").onchange=()=>{touched=true;buildMsg()};
-$("pm").oninput=()=>{$("pwa").href="https://wa.me/?text="+encodeURIComponent($("pm").value)};
 $("pcp").onclick=async()=>{
  const ta=$("pm");let ok=false;
  try{await navigator.clipboard.writeText(ta.value);ok=true}catch(e){try{ta.select();ok=document.execCommand("copy")}catch(x){}}
  toast(ok?"Teks disalin. Tinggal tempel di WhatsApp.":"Gagal menyalin. Blok teks lalu salin manual.");
 };
 $("hero").onclick=e=>{if(e.target.closest("[data-go]"))show("plan")};
-$("qk").onclick=e=>{const u=e.target.dataset.u;if(u){$("uid").value=u;$("pw").focus()}};
 
 /* ---------- rencana: simpan, sub-menu, riwayat ---------- */
 $("psv").onclick=async()=>{
@@ -742,7 +841,7 @@ $("rhist").onclick=async e=>{
   try{await store.del("rencana",d.dataset.del)}catch(x){toast("Gagal menghapus: "+((x&&x.message)||x),7000)}
  }
 };
-addEventListener("beforeunload",e=>{if(me&&me.l===1&&touched&&curSig()!==savedSig){e.preventDefault();e.returnValue=""}});
+addEventListener("beforeunload",e=>{if(me&&((me.l===1&&touched&&curSig()!==savedSig)||stage.length)){e.preventDefault();e.returnValue=""}});
 
 /* ---------- tambah material baru ---------- */
 function openAddMat(){
@@ -822,6 +921,58 @@ function openEditMat(m){
  };
 }
 
+/* ---------- tombol urut di header semua tabel ---------- */
+function cv(td){
+ if(td.dataset.v!==undefined)return +td.dataset.v;
+ const i=td.querySelector("input:not([type=checkbox])"),t=(i?i.value:td.textContent).trim();
+ const m=t.match(/^([+\-−])?(\d[\d.]*)(,\d+)?(?:\s|$)/);
+ if(m){const n=parseFloat((m[2].replace(/\./g,"")||"0")+(m[3]?m[3].replace(",","."):""));return(m[1]==="-"||m[1]==="−"?-1:1)*n}
+ return t;
+}
+function markSort(t){
+ if(!t.tHead||!t.tHead.rows[0])return;const s=SORT[t.dataset.sk];
+ [...t.tHead.rows[0].cells].forEach((th,i)=>{const b=th.querySelector(".so");if(b){b.classList.toggle("on",!!s&&s.c===i);b.classList.toggle("a",!!s&&s.c===i&&s.d===1)}});
+}
+function decor(t){
+ if(!t.dataset.sk)t.dataset.sk="t"+(++skn);
+ if(!t.tHead||!t.tHead.rows[0])return;
+ [...t.tHead.rows[0].cells].forEach(th=>{if(th.dataset.so||!th.textContent.trim())return;th.dataset.so="1";const b=document.createElement("button");b.type="button";b.className="so";b.title="Urutkan";b.setAttribute("aria-label","Urutkan");th.appendChild(b)});
+ markSort(t);
+}
+function domSort(t){
+ const body=t.tBodies[0],s=SORT[t.dataset.sk];if(!body)return;
+ const rows=[...body.rows];if(rows.length<2||rows.some(r=>r.cells.length<2))return;
+ rows.forEach((r,i)=>{if(r.dataset.o===undefined)r.dataset.o=i});
+ const want=rows.slice().sort((a,b)=>s?s.d*cmp(cv(a.cells[s.c]),cv(b.cells[s.c])):a.dataset.o-b.dataset.o);
+ if(want.every((r,i)=>r===rows[i]))return;
+ want.forEach(r=>body.appendChild(r));
+}
+const obs=new MutationObserver(ms=>{
+ const T=new Set();
+ ms.forEach(m=>{
+  const el=m.target.nodeType===1?m.target:m.target.parentElement,t=el&&el.closest&&el.closest("table");if(t)T.add(t);
+  m.addedNodes.forEach(n=>{if(n.nodeType!==1)return;if(n.matches("table"))T.add(n);n.querySelectorAll("table").forEach(x=>T.add(x))});
+ });
+ T.forEach(t=>{decor(t);const k=t.dataset.sk;if(k!=="dash"&&k!=="plan"&&SORT[k])domSort(t)});
+ obs.takeRecords();
+});
+obs.observe(document.body,{childList:true,subtree:true});
+document.querySelectorAll("table").forEach(decor);
+document.addEventListener("click",e=>{
+ const b=e.target.closest(".so");
+ if(b){
+  const th=b.closest("th"),t=th.closest("table"),k=t.dataset.sk,c=[...th.parentNode.cells].indexOf(th),cur=SORT[k];
+  if(!cur||cur.c!==c)SORT[k]={c,d:1};else if(cur.d===1)SORT[k]={c,d:-1};else delete SORT[k];
+  if(k==="dash")renderDash();else if(k==="plan"){planDirty=false;renderPlan()}else domSort(t);
+  markSort(t);obs.takeRecords();return;
+ }
+ const g=e.target.closest("[data-pg]");
+ if(g){const d=+g.dataset.d;if(g.dataset.pg==="dash"){dPage+=d;renderDash()}else{pPage+=d;planDirty=false;renderPlan()}}
+});
+document.addEventListener("input",e=>{
+ if(e.target.matches&&e.target.matches("[data-rng]")){pgI=+e.target.value;try{localStorage.setItem("lg_rows",PGS[pgI])}catch(x){}syncRng();if(me){renderDash();renderPlan()}}
+});
+
 /* ---------- mulai ---------- */
 (async()=>{
  await initStore();
@@ -833,7 +984,8 @@ function openEditMat(m){
  store.sub("kriteria",d=>{crits={};d.forEach(x=>crits[x.id]=x.c);refresh()},er);
  store.sub("opname",d=>{opn=d;refresh()},er);
  if(store.kind==="local"){err("Mode lokal: data belum tersinkron antar pengguna. Isi konfigurasi Supabase (lihat PANDUAN.md) atau buka lewat tautan Claude.");$("dot").style.background="#ffd27d"}
- try{const g=sessionStorage.getItem("gu");if(g&&USERS[g])enter(USERS[g],g,true)}catch(e){}
+ syncRng();
+ {const raw=sRead(),o=sValid(raw);if(o)enter(USERS[o.id],o.id,true,o.exp);else if(raw){sDrop();note("Sesi Anda telah berakhir (3 jam). Silakan masuk kembali.","in")}}
 })();
 </script>
 </body>
